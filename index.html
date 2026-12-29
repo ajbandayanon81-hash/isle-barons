@@ -17,8 +17,8 @@ h1,h2{font-family:var(--display);margin:0}h1{font-size:34px;color:var(--accent)}
 #title{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(#cdebf2 62%,#f2dc9b 62% 82%,#4bb8d0 82%);text-align:center}
 #title svg{width:110px;height:76px}#title .row{justify-content:center}
 #setup{display:grid;place-items:center}#setup .panel{width:min(520px,100%)}
-#game{display:grid;grid-template-columns:48px auto 128px;justify-content:center;align-content:center;align-items:center;gap:8px}
-#rail{display:flex;flex-direction:column;gap:4px;align-items:center}
+#game{display:grid;grid-template-columns:auto auto 128px;justify-content:center;align-content:center;align-items:center;gap:8px}
+#rail{display:grid;grid-template-columns:repeat(2,auto);gap:5px;justify-content:center}
 #rail button{width:min(44px,11.5vh);height:min(44px,11.5vh);border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--fg);font-size:19px;cursor:pointer;padding:0}
 #rail button:disabled{opacity:.4}
 #players{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -27,7 +27,7 @@ h1,h2{font-family:var(--display);margin:0}h1{font-size:34px;color:var(--accent)}
 .badge .rib{display:block;color:#fff;font:700 13px var(--display);padding:2px 10px;margin:0 -9px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
 .badge b{display:block;font:700 16px var(--display)}
 .badge.now{box-shadow:0 0 0 3px #facc15}.badge b{display:block;font-size:15px}.badge.out{opacity:.45}
-#board{container-type:inline-size;align-self:start;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:.5cqw;padding:.8cqw;aspect-ratio:1;width:min(calc(100vh - 14px),calc(100vw - 210px));border-radius:14px;background:linear-gradient(var(--grass),var(--grass2));border:3px solid #2f7a9b;box-shadow:0 6px 0 #1f5a73,0 10px 14px #0005}
+#board{container-type:inline-size;align-self:start;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:.5cqw;padding:.8cqw;aspect-ratio:1;width:min(calc(100vh - 14px - env(safe-area-inset-bottom,0px)),calc(100vw - 260px));border-radius:14px;background:linear-gradient(var(--grass),var(--grass2));border:3px solid #2f7a9b;box-shadow:0 6px 0 #1f5a73,0 10px 14px #0005}
 .sp{box-shadow:0 .8cqw 0 #7a4a1e,0 1.2cqw .6cqw #0005,inset 0 .35cqw 0 #fff8;margin-bottom:.6cqw;position:relative;min-width:0;overflow:hidden;padding:0;cursor:pointer;border:1px solid #8a5a2b;border-radius:1cqw;color:var(--ink);background:repeating-linear-gradient(var(--wood) 0 30%,var(--wood2) 31% 33%);font:800 1.7cqw/1.05 var(--body);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .sp i{position:absolute;top:0;left:0;right:0;height:1.4cqw}
 .sp b{font-size:4cqw;line-height:1;filter:drop-shadow(0 .5cqw .2cqw #0007)}
@@ -83,7 +83,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 #rotate{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px}
 #rotate .ph{width:60px;height:104px;border:5px solid var(--fg);border-radius:12px;animation:turn 2s ease-in-out infinite}
 @keyframes turn{50%,80%{transform:rotate(-90deg)}}
-@supports (height:100dvh){#board{width:min(calc(100dvh - 14px),calc(100vw - 210px))}}
+@supports (height:100dvh){#board{width:min(calc(100dvh - 14px - env(safe-area-inset-bottom,0px)),calc(100vw - 260px))}}
 @media (orientation:portrait) and (hover:none) and (pointer:coarse){#rotate{display:grid}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 .pop.bare{background:none;border:0;padding:0;width:min(340px,100%);text-align:center}
@@ -104,7 +104,13 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .rank{display:flex;align-items:center;gap:8px;padding:3px 6px;border-top:1px dashed var(--line);text-align:left}.rank b{margin-left:auto}
 .trophy{font-size:40px;line-height:1.1}.bid{font:700 18px var(--display);margin:4px 0}
 .confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:33;pointer-events:none}
+.bubble{position:fixed;z-index:36;pointer-events:none;transform:translateY(-50%);background:#fff;color:#2b1b0a;border:2px solid #b8a878;border-radius:16px 16px 4px 16px;padding:6px 12px;font:700 15px var(--display);box-shadow:0 4px 10px #0005;white-space:nowrap}
+.time{display:block;font:700 13px var(--display);min-height:0}.time.low{color:#b91c1c}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.set{display:flex;gap:6px;align-items:flex-start;font-size:12px;padding:3px 0;border-top:1px solid var(--line);text-align:left}.set i{flex:none;width:12px;height:12px;border-radius:3px;margin-top:3px}.set b{flex:none}
+.award{font-size:13px;padding:2px 0}
 </style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Isle Barons"><meta name="theme-color" content="#cdebf2">
 </head><body>
 <div id="rotate"><div class="ph"></div><h1>Turn your phone sideways</h1><div>Isle Barons plays in landscape. If nothing changes, switch off your rotation lock.</div></div>
 <div class="screen" id="title"></div>
@@ -124,8 +130,8 @@ X('rest','Anchorage'),S('Fern Atoll',3),B,S('Palm Sands',3),S('Bamboo Isle',3),F
 X('wreck','Shipwreck'),S('Lava Shore',4),S('Cinder Cay',4),F('West Ferry'),S('Moon Lagoon',5),H,S('Star Haven',5)];
 SP.forEach(s=>{if(s.t==='isle'){s.price=G[s.g][1]+SP.filter(o=>o.g===s.g&&o.t==='isle').length*10;s.build=50+25*s.g}});
 const LV=['','Nipa hut','Beach cottage','Villa','Grand resort'],MULT=[1,5,12,22,32];
-const DECK={bottle:{n:'Message in a Bottle',e:'🍾',cards:[['A dolphin guides you home. Sail to Start.','go'],['Fair winds. Move ahead 3.','move',3],['Strong current. Drift back 2.','move',-2],['A squall wrecks your boat.','wreck'],['A tailwind! Move ahead 5.','move',5],['A friendly fisher gives you a Rescue Boat. Keep it to escape one shipwreck.','boat']]},
- chest:{n:'Village Chest',e:'🧰',cards:[['Fiesta raffle winner! Collect $150.','cash',150],['Good coconut harvest. Collect $100.','cash',100],['Your roof needs repairs. Pay $75.','cash',-75],['Harbor fee is due. Pay $100.','cash',-100],['Village permit renewal. Pay $50.','cash',-50],["It's your birthday! Each player gives you $20.",'gift',20],['You sold dried fish at the market. Collect $50.','cash',50]]}};
+const DECK={bottle:{n:'Message in a Bottle',e:'🍾',cards:[['A dolphin guides you home. Sail to Start.','go'],['Fair winds. Move ahead 3.','move',3],['Strong current. Drift back 2.','move',-2],['A squall wrecks your boat.','wreck'],['A tailwind! Move ahead 5.','move',5],['A friendly fisher gives you a Rescue Boat. Keep it to escape one shipwreck.','boat'],['You follow a treasure map. Move ahead 2.','move',2],['You drop your compass. Go back 3.','move',-3],['A sea turtle shows a shortcut. Move ahead 6.','move',6],['A pearl washes up in your net. Collect $80.','cash',80],['Your anchor is lost. Pay $60.','cash',-60],['A message says the party is at Start. Sail there.','go'],['The tide carries you back 1.','move',-1],['You help a stranded sailor. Collect $120.','cash',120]]},
+ chest:{n:'Village Chest',e:'🧰',cards:[['Fiesta raffle winner! Collect $150.','cash',150],['Good coconut harvest. Collect $100.','cash',100],['Your roof needs repairs. Pay $75.','cash',-75],['Harbor fee is due. Pay $100.','cash',-100],['Village permit renewal. Pay $50.','cash',-50],["It's your birthday! Each player gives you $20.",'gift',20],['You sold dried fish at the market. Collect $50.','cash',50],['Your mango trees are full. Collect $120.','cash',120],['You host a beach party. Pay $80.','cash',-80],['The village votes you best neighbor. Each player gives you $10.','gift',10],['A goat ate your garden. Pay $40.','cash',-40],['You win the boat race. Collect $200.','cash',200],['Time to repaint the dock. Pay $60.','cash',-60],['Tourists love your village. Collect $90.','cash',90],['Clinic visit. Pay $70.','cash',-70]]}};
 const PC=['#e11d48','#2563eb','#15803d','#9333ea'],PIECES=[['⛵','Boat'],['🐢','Turtle'],['🦀','Crab'],['🥥','Coconut']],KEY='isle-barons-v2',$=id=>document.getElementById(id);
 const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const turned=()=>matchMedia('(orientation:portrait) and (hover:none) and (pointer:coarse)').matches;
@@ -205,18 +211,18 @@ function thrown(){const p=cur(),a=1+Math.random()*6|0,b=1+Math.random()*6|0,d=a=
  log(p.name+' rolled '+(a+b)+(d?' (doubles)':'')+'.');busy=true;st.phase='moving';draw();later(()=>{busy=false;move(a+b)},still()?0:450)}
 function move(n){const p=cur(),step=Math.sign(n);let left=Math.abs(n);busy=true;st.phase='moving';
  (function walk(){if(!left){busy=false;hopper=null;return land()}left--;p.pos=(p.pos+step+28)%28;if(p.pos===0&&step>0){p.cash+=200;log(p.name+' passed Start: +$200.')}hopper=p.i;sfx('hop');draw();later(walk,still()?30:210)})()}
-function wreck(){const p=cur();p.pos=7;p.stuck=1;st.again=false;st.dbl=0;st.phase='end';log(p.name+' is shipwrecked at Calm Cove.')}
+function wreck(){const p=cur();p.wrecks=(p.wrecks||0)+1;p.pos=7;p.stuck=1;st.again=false;st.dbl=0;st.phase='end';log(p.name+' is shipwrecked at Calm Cove.')}
 function land(){const p=cur(),i=p.pos,s=SP[i],o=own(i);st.phase='end';
  if(s.price){if(!o){st.phase='buy';st.modal={type:'deed',i,kind:'buy'}}
    else if(o.p!==p.i){const r=rent(i),q=st.pl[o.p];
-     if(r){p.cash-=r;q.cash+=r;st.debtTo=o.p;log(p.name+' paid $'+r+' rent to '+q.name+'.')}else log(s.n+' is mortgaged. No rent.');
+     if(r){p.cash-=r;q.cash+=r;st.debtTo=o.p;p.paid=(p.paid||0)+r;q.earn=(q.earn||0)+r;log(p.name+' paid $'+r+' rent to '+q.name+'.')}else log(s.n+' is mortgaged. No rent.');
      st.modal={type:'deed',i,kind:'rent',r,from:p.i,to:o.p}}}
  else if(s.t==='wreck')wreck();
  else if(DECK[s.t]){const held=st.pl.some(q=>q.boat),list=DECK[s.t].cards.map((c,k)=>k).filter(k=>!(held&&DECK[s.t].cards[k][1]==='boat'));
    st.modal={type:'card',deck:s.t,k:list[Math.random()*list.length|0]}}
  done()}
 function okCard(){const m=st.modal,c=DECK[m.deck].cards[m.k],p=cur();st.modal=null;log(p.name+': '+c[0]);
- if(c[1]==='cash'){p.cash+=c[2];if(c[2]<0)st.debtTo=null}
+ if(c[1]==='cash'){p.cash+=c[2];if(c[2]<0){st.debtTo=null;p.paid=(p.paid||0)-c[2]}}
  else if(c[1]==='boat')p.boat=1;
  else if(c[1]==='gift')st.pl.forEach(q=>{if(q!==p&&!q.out){const x=Math.min(c[2],Math.max(0,q.cash));q.cash-=x;p.cash+=x}});
  else if(c[1]==='wreck')wreck();
@@ -341,11 +347,14 @@ function draw(){
  const icon=(e,label,f,off)=>{const b=button(rail,e,f,false,off);b.className='';b.title=label;b.setAttribute('aria-label',label)};
  const open=n=>()=>{sheet=n;pop()};
  icon(muted?'🔇':'🔊',muted?'Turn sound on':'Mute sound',()=>{muted=!muted;try{localStorage.setItem(KEY+'-mute',muted?'1':'0')}catch(e){}draw()});
+ icon(musicOff?'🎵':'🎶',musicOff?'Turn music on':'Turn music off',()=>{musicOff=!musicOff;try{localStorage.setItem(KEY+'-music',musicOff?'off':'on')}catch(e){}draw()});
+ if(musicOff)$('rail').lastChild.style.opacity=.45;
+ if(net)icon('💬','Quick messages',open('chat'));
  icon('🏠','Title screen',()=>{screen='title';sheet=null;title();show()});
  icon('🤝','Trade',()=>{trade={a:p.i,b:st.pl.find(q=>!q.out&&q!==p).i,give:[],get:[],cashA:0,cashB:0};pop()},p.cpu||(net&&p.i!==net.seat)||busy||st.over||st.phase==='buy'||st.phase==='auction');
  icon('🏝️','Islands',open('mine'));icon('📜','Village news',open('news'));icon('❓','How to play',open('help'));
  if(document.fullscreenEnabled)icon('⛶','Full screen',()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})});
- $('players').innerHTML=st.pl.map(q=>'<div class="badge'+(q===p&&!st.over?' now':'')+(q.out?' out':'')+'" id="pl'+q.i+'" ><span class="pc">'+figure(q.pc,PC[q.i])+'</span><span class="rib" style="background:'+PC[q.i]+'">'+esc(q.name)+(q.cpu?' 🤖':'')+(q.boat?' 🛟':'')+'</span><b>'+(q.out?'Bankrupt':'$'+q.cash)+'</b></div>').join('');
+ $('players').innerHTML=st.pl.map(q=>'<div class="badge'+(q===p&&!st.over?' now':'')+(q.out?' out':'')+'" id="pl'+q.i+'" ><span class="pc">'+figure(q.pc,PC[q.i])+'</span><span class="rib" style="background:'+PC[q.i]+'">'+esc(q.name)+(q.cpu?' 🤖':'')+(q.boat?' 🛟':'')+'</span><b>'+(q.out?'Bankrupt':'$'+q.cash)+'</b><span class="time"></span></div>').join('');
  if(net?.role==='host')st.pl.forEach(q=>{if(!q.i||!Object.values(net.seats).includes(q.i)||q.out)return;const el=$('pl'+q.i);el.style.cursor='pointer';el.onclick=()=>{
   if(!el.dataset.sure){el.dataset.sure=1;el.querySelector('b').textContent=q.cpu?'Tap: give back':'Tap: computer plays';return}
   q.cpu=!q.cpu;log(q.name+(q.cpu?' is now played by the computer.':' is back.'));if(q.cpu&&st.modal?.type==='offer'&&st.modal.t.b===q.i)return answer(false);done()}});
@@ -358,7 +367,10 @@ function islands(box){const p=net?st.pl[net.seat]:cur(),list=ids(p.i),turn=p===c
   if(turn&&!p.cpu&&!st.over&&!busy){if(s.t==='isle'&&fullSet(p.i,i)&&o.lv<4)button(d,'Build $'+s.build,()=>act('build',i),false,!canBuild(i));
    if(o.lv)button(d,'Sell building +$'+s.build/2,()=>act('sellB',i),false,!canSell(i));
    if(o.m)button(d,'Lift $'+lift(i),()=>act('unmort',i),false,!canLift(i));else if(!built(i))button(d,'Mortgage +$'+half(i),()=>act('mort',i))}
-  box.append(d)})}
+  box.append(d)});
+ const h=document.createElement('h2');h.textContent='Color sets';box.append(h);
+ G.forEach(([color],g)=>{const all=SP.map((x,j)=>j).filter(j=>SP[j].g===g&&SP[j].t==='isle'),have=all.filter(j=>own(j)?.p===p.i),need=all.filter(j=>!have.includes(j)),d=document.createElement('div');d.className='set';
+  d.innerHTML='<i style="background:'+color+'"></i><b>'+have.length+'/'+all.length+'</b><span>'+(need.length?'Need '+need.map(j=>SP[j].n+' ('+(own(j)?esc(st.pl[own(j).p].name):'for sale')+')').join(', '):'Complete! You can build here.')+'</span>';box.append(d)})}
 const HELP='Buy islands and collect rent. Own a whole color to double the rent and build evenly: nipa hut, beach cottage, villa, grand resort. Owe money? Sell buildings or mortgage islands. A mortgaged island earns no rent and returns to the bank if not lifted within 5 of your turns. Passing Start pays $200. A skipped island is auctioned to all players. Tap any space to see its card.';
 
 function deed(i){const s=SP[i],o=st&&own(i),b=baseRent(i),isle=s.t==='isle';
@@ -388,6 +400,8 @@ function pop(){const layer=$('layer'),on=screen==='game',m=on?st?.modal:null;
   else{const r=row();[10,50,100].forEach(a=>button(r,'Bid $'+(m.bid+a),()=>act('bid',a),a===10,q.cash<m.bid+a));button(r,'Pass',()=>act('bid',0))}}
  else if(m?.type==='win'){const list=[...st.pl].sort((a,b)=>a.out-b.out||(a.out?b.outAt-a.outAt:worth(b.i)-worth(a.i)));c.style.textAlign='center';
   c.innerHTML='<div class="trophy">🏆</div><h2>'+esc(st.pl[m.w].name)+' wins!</h2>'+list.map((q,k)=>'<div class="rank"><span>'+(k+1)+'.</span><span class="pc">'+figure(q.pc,PC[q.i])+'</span><span>'+esc(q.name)+'</span><b>'+(q.out?'Bankrupt':'$'+worth(q.i))+'</b></div>').join('');
+  const top=v=>[...st.pl].sort((a,b)=>v(b)-v(a))[0],rich=top(q=>q.out?-1:worth(q.i)),landlord=top(q=>q.earn||0),unlucky=top(q=>(q.paid||0)+(q.wrecks||0)*100);
+  c.insertAdjacentHTML('beforeend','<h2>Awards</h2><div class="award">👑 Richest baron: <b>'+esc(rich.name)+'</b></div>'+(landlord.earn?'<div class="award">💰 Most rent collected: <b>'+esc(landlord.name)+'</b> ($'+landlord.earn+')</div>':'')+(unlucky.paid||unlucky.wrecks?'<div class="award">🌧️ Unluckiest: <b>'+esc(unlucky.name)+'</b> (paid $'+(unlucky.paid||0)+', '+(unlucky.wrecks||0)+' shipwrecks)</div>':''));
   const r=row();button(r,net?'Leave room':'New game',()=>{if(net)return leave();st.modal=null;save();setup()},true);button(r,'View board',()=>{if(net){hideWin=true;pop()}else{st.modal=null;done()}})}
  else if(m?.type==='note'){c.textContent=m.text;if(mine(st.turn))button(row(),'OK',()=>act('closeModal'),true)}
  else if(m?.type==='offer'){const t=m.t,a=st.pl[t.a],b=st.pl[t.b],list=(is,cash,boat)=>[...is.map(i=>SP[i].n+(own(i).m?' (mortgaged)':'')),cash?'$'+cash:'',boat?'Rescue Boat':''].filter(Boolean).join(', ')||'nothing';
@@ -403,7 +417,7 @@ function pop(){const layer=$('layer'),on=screen==='game',m=on?st?.modal:null;
    const lab=document.createElement('div');lab.className='muted';lab.textContent='Money (has $'+q.cash+')';col.append(lab,n)});
   const e=document.createElement('div');e.className='muted';e.textContent=t.err||'To trade an island with buildings in its color set, sell them first.';c.append(e);
   const r=row();button(r,'Send offer',()=>{if(!net)return sendOffer();if(!valid(trade)){trade.err='Pick at least one island or card, and no more money than each player has.';return pop()}const t=trade;trade=null;pop();act('offer',t)},true);button(r,'Cancel',()=>{trade=null;pop();ai()})}
- else if(sheet){if(sheet==='mine')islands(c);else if(sheet==='news')c.innerHTML='<h2>Village news</h2>'+st.log.map(l=>'<p>'+esc(l)+'</p>').join('');else c.innerHTML='<h2>How to play</h2><p>'+HELP+'</p>';button(row(),'Close',()=>{sheet=null;pop();ai()},true);c.scrollTop=top}
+ else if(sheet){if(sheet==='chat'){c.innerHTML='<h2>Quick messages</h2>';const g=document.createElement('div');g.className='quick';c.append(g);QUICK.forEach((t,n)=>button(g,t,()=>say(n)))}else if(sheet==='mine')islands(c);else if(sheet==='news')c.innerHTML='<h2>Village news</h2>'+st.log.map(l=>'<p>'+esc(l)+'</p>').join('');else c.innerHTML='<h2>How to play</h2><p>'+HELP+'</p>';button(row(),'Close',()=>{sheet=null;pop();ai()},true);c.scrollTop=top}
  else{const s=SP[peek];c.innerHTML=s.price?deed(peek):'<div class="tcard"><div class="top" style="background:#334e68">'+s.n+'</div><p style="padding:0 12px">'+INFO[s.t]+'</p></div>';button(row(),'Close',()=>{peek=null;pop()},true)}}
 
 function show(){['title','setup','game'].forEach(n=>$(n).hidden=n!==screen);pop()}
@@ -422,6 +436,58 @@ function setup(){const el=$('setup');screen='setup';show();
   if(seats.length<2){$('err').textContent='Choose at least 2 players.';return}
   if(new Set(seats.map(x=>x.pc)).size<seats.length){$('err').textContent='Each player needs a different piece.';return}
   newGame(seats,+$('lim').value,$('lvl').value)}}
+/* ---------- soft music and waves, made in the browser ---------- */
+let musicOff=false,mg=null,note=0;
+try{musicOff=localStorage.getItem(KEY+'-music')==='off'}catch(e){}
+function startMusic(){if(mg||!ac)return;try{mg=ac.createGain();mg.gain.value=0;mg.connect(ac.destination);
+ const buf=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=buf.getChannelData(0);let v=0;for(let i=0;i<d.length;i++){v=(v+(Math.random()*2-1)*.04)*.99;d[i]=v}
+ const sea=ac.createBufferSource(),low=ac.createBiquadFilter(),swell=ac.createGain(),lfo=ac.createOscillator(),depth=ac.createGain();
+ sea.buffer=buf;sea.loop=true;low.type='lowpass';low.frequency.value=650;swell.gain.value=.16;lfo.frequency.value=.11;depth.gain.value=.12;
+ lfo.connect(depth);depth.connect(swell.gain);sea.connect(low);low.connect(swell);swell.connect(mg);sea.start();lfo.start()}catch(e){mg=null}}
+const TUNE=[523,0,659,784,0,880,784,0,659,0,587,523,0,440,523,0,587,659,0,784,659,0,587,0];
+setInterval(()=>{startMusic();if(!mg)return;const on=!musicOff&&!document.hidden;mg.gain.setTargetAtTime(on?.5:0,ac.currentTime,.3);if(!on)return;
+ const f=TUNE[note++%TUNE.length];for(const [hz,len,vol] of [[f,.9,.07],[note%8===1?[131,110,175,196][(note>>3)%4]:0,2.6,.09]]){if(!hz)continue;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(vol,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(mg);o.start(t);o.stop(t+len)}},420);
+/* ---------- connection, quick messages, turn timer ---------- */
+const QUICK=['Hi! 👋','Nice one! 👏','Good game! 🤝','Pay up! 💰','Thanks for the rent! 😎','Uh-oh! 😂','Hurry up! ⏳','Want to trade? 🔁','Wait a sec ✋','😂','😭','😡','🎉'];
+let seenAt={},beats={},chatSeen=null,chatLast=0,clock=null,turnClock=null,subClock=null,clockSent='',tick=Date.now();
+function watchNode(path,fn){let node={};watch(path,d=>{if(d.path==='/')node=d.data||{};else node[d.path.slice(1)]=d.data;fn(node)})}
+const seatMap=()=>net?.seats||st?.seats||{};
+function offline(seat){const id=Object.keys(seatMap()).find(k=>seatMap()[k]===seat);return !!id&&id!==pid&&Date.now()-(seenAt[id]||net.since)>20000}
+function beat(){if(net)api('PUT','/here/'+pid,Date.now()).catch(()=>{})}
+function social(){seenAt={};beats={};chatSeen=null;clock=turnClock=subClock=null;clockSent='';net.since=Date.now();
+ watchNode('/here',n=>{for(const k in n)if(beats[k]!==n[k]){if(k in beats)seenAt[k]=Date.now();beats[k]=n[k]}});
+ watchNode('/chat',n=>{const first=!chatSeen;chatSeen=chatSeen||{};for(const k in n){const m=n[k];if(!m||chatSeen[k]===m.t)continue;chatSeen[k]=m.t;if(!first)bubble(seatMap()[k],QUICK[m.n])}});
+ if(net.role==='guest')watchNode('/clock',n=>{clock=n.seat==null?null:{seat:n.seat,end:Date.now()+n.left*1000}});
+ beat()}
+function bubble(seat,text){const el=$('pl'+seat);if(!el||!text||screen!=='game')return;const r=el.getBoundingClientRect(),b=document.createElement('div');b.className='bubble';b.textContent=text;b.style.top=r.top+r.height/2+'px';b.style.right=innerWidth-r.left+8+'px';document.body.append(b);setTimeout(()=>b.remove(),3500);sfx('flip')}
+function say(n){sheet=null;pop();if(Date.now()-chatLast<2000)return;chatLast=Date.now();api('PUT','/chat/'+pid,{n,t:chatLast}).catch(()=>banner('No connection. Try again.'))}
+function raise(){const p=cur();while(p.cash<0){const i=ids(p.i).find(canSell)??ids(p.i).find(canMort);if(i==null)return bankrupt();own(i).lv?sellB(i):mort(i)}done()}
+/* when time runs out, take the next step for that player */
+function timeUp(){const m=st.modal,t=m?.type;if(busy)return;
+ if(t==='auction')return bid(0);
+ if(t==='offer')return answer(false);
+ if(t==='card')return okCard();
+ if(t==='deed'&&m.kind==='rent')return okRent();
+ if(t==='deed'||t==='note'){st.modal=null;return done()}
+ trade=null;
+ if(st.phase==='roll')return roll();
+ if(st.phase==='buy')return buy(false);
+ if(st.phase==='end')return cur().cash<0?raise():end()}
+/* host only: one clock for the turn, a shorter one for bids and offers */
+function runClock(dt){const m=st?.modal;
+ if(!st||st.over||!st.timer||screen!=='game'||turned()){if(st?.over||!st?.timer)clock=null;return}
+ const sub=m?.type==='auction'?{id:'a'+m.i+':'+m.n+':'+m.at,seat:m.at,left:15}:m?.type==='offer'?{id:'o'+st.round+':'+m.t.a+':'+m.t.b,seat:m.t.b,left:30}:null;
+ const id=st.round+':'+st.turn;if(turnClock?.id!==id)turnClock={id,seat:st.turn,left:st.timer};
+ if(sub){if(subClock?.id!==sub.id)subClock=sub}else subClock=null;
+ const c=subClock||turnClock;
+ if(st.pl[c.seat].cpu){clock=null;return}
+ c.left=Math.max(0,c.left-dt);clock={seat:c.seat,end:Date.now()+c.left*1000};
+ if(c.left<=0){c.wait=(c.wait||0)-dt;if(c.wait<=0){c.wait=1.2;timeUp()}}}
+setInterval(()=>{const now=Date.now(),dt=(now-tick)/1000;tick=now;if(!net||!st)return;
+ if(net.role==='host'){runClock(dt);const key=clock?(subClock||turnClock).id:'';if(key!==clockSent){clockSent=key;api('PUT','/clock',clock?{seat:clock.seat,left:(subClock||turnClock).left}:{}).catch(()=>{clockSent=null})}}
+ st.pl.forEach(q=>{const el=$('pl'+q.i);if(!el)return;const t=el.querySelector('.time'),off=!q.cpu&&!q.out&&offline(q.i),left=clock&&clock.seat===q.i&&!st.over?Math.ceil((clock.end-now)/1000):null;
+  t.textContent=off?'📵 Offline':left!=null?'⏱ '+Math.max(0,left):'';t.classList.toggle('low',off||left!=null&&left<=10)})},300);
+setInterval(beat,5000);
 /* ---------- online rooms (Firebase Realtime Database over REST) ----------
    The host's phone runs the game. Friends send their taps; the host publishes the board. */
 const DB_URL='https://isle-barons-default-rtdb.asia-southeast1.firebasedatabase.app';
@@ -435,7 +501,7 @@ async function api(method,path,body){const r=await fetch(url(path),{method,body:
 function watch(path,fn){const e=new EventSource(url(path));const h=ev=>{try{fn(JSON.parse(ev.data))}catch(x){console.error(x)}};e.addEventListener('put',h);e.addEventListener('patch',h);streams.push(e)}
 const mine=i=>!net||i===net.seat||(net.seat===0&&!!st.pl[i].cpu);
 async function publish(){if(!net||net.role!=='host'||!st)return;if(sending){dirty=true;return}sending=true;
- do{dirty=false;try{await api('PUT','/state',JSON.stringify({...st,hopper}))}catch(e){await new Promise(r=>setTimeout(r,1500));dirty=true}}while(dirty&&net);sending=false}
+ do{dirty=false;try{await api('PUT','/state',JSON.stringify({...st,hopper,seats:net.seats}))}catch(e){await new Promise(r=>setTimeout(r,1500));dirty=true}}while(dirty&&net);sending=false}
 const FN={roll:()=>roll(),useBoat:()=>useBoat(),buy:y=>buy(!!y),end:()=>end(),bankrupt:()=>bankrupt(),okCard:()=>okCard(),okRent:()=>okRent(),bid:a=>bid(a),answer:y=>answer(!!y),build:i=>build(i),sellB:i=>sellB(i),mort:i=>mort(i),unmort:i=>unmort(i),
  closeModal:()=>{st.modal=null;done()},showDeed:()=>{st.modal={type:'deed',i:cur().pos,kind:'buy'};done()},
  offer:t=>{const keep=trade;trade=t;sendOffer();trade=keep;pop()}};
@@ -470,13 +536,13 @@ function guestState(json){if(!json)return;const old=st,n=JSON.parse(json);st=n;h
  if(old.modal?.type==='deed'&&old.modal.r&&!n.modal)coins(old.modal.from,old.modal.to);
  if(n.turn!==old.turn&&n.turn===net.seat)banner('Your turn!');
  if(n.over&&!old.over){sfx('win');confetti()}}
-function connect(){streams.forEach(e=>e.close());streams=[];seen={};
+function connect(){streams.forEach(e=>e.close());streams=[];seen={};social();
  if(net.role==='host'){watch('/lobby',()=>api('GET','/lobby').then(l=>{room.lobby=l||{};if(!net.seats&&screen==='setup')lobby()}));watch('/actions',d=>{if(d.data)drain()})}
  else{watch('/state',async d=>{if(d.path!=='/'||!d.data)return;latest=d.data;
    if(net.seat==null){const seats=await api('GET','/seats');if(!net||seats?.[pid]==null)return;net.seat=seats[pid];remember()}
    if(latest){const x=latest;latest=null;guestState(x)}});watch('/lobby',()=>api('GET','/lobby').then(l=>{room.lobby=l||{};if(!st&&screen==='setup')lobby()}))}}
 const remember=()=>store('ib-room',net?JSON.stringify(net):null);
-function leave(){streams.forEach(e=>e.close());streams=[];net=null;remember();gid++;clearTimeout(aiT);busy=false;st=null;trade=peek=sheet=null;room={lobby:{}};
+function leave(){streams.forEach(e=>e.close());streams=[];net=null;clock=null;remember();gid++;clearTimeout(aiT);busy=false;st=null;trade=peek=sheet=null;room={lobby:{}};
  try{st=JSON.parse(store(KEY))}catch(e){}screen='title';draw();title();show()}
 function inviteLink(){return location.origin+location.pathname+'?room='+net.code+(DB_URL?'':'&db='+encodeURIComponent(net.db))}
 function panel(html){screen='setup';show();const el=$('setup');el.innerHTML='<div class="panel">'+html+'</div>';return el.firstChild}
@@ -501,19 +567,19 @@ function online(code,db){const known=db||DB_URL||store('ib-db')||'';
    room.lobby=r.lobby}catch(e){net=null;return fail('Could not reach the database. Check the address and your connection.')}
   st=null;remember();connect();lobby()}}
 function lobby(){if(!net)return;const list=Object.entries(room.lobby).sort((a,b)=>a[1].t-b[1].t).slice(0,4),host=net.role==='host';
- const keep={bots:$('obots')?.value,lim:$('olim')?.value,lvl:$('olvl')?.value};
+ const keep={bots:$('obots')?.value,lim:$('olim')?.value,lvl:$('olvl')?.value,time:$('otime')?.value};
  const el=panel('<h2>Room code: '+esc(net.code)+'</h2><div class="row"><button class="act" id="ocopy">Copy invite link</button><span class="muted" id="olink"></span></div><div id="olist"></div>'+
- (host?'<div class="row"><select id="obots" aria-label="Computer players"><option value="0">No computer players</option><option value="1">1 computer</option><option value="2">2 computers</option><option value="3">3 computers</option></select><select id="olim" aria-label="Game length"><option value="20">Quick: 20 rounds</option><option value="40">Long: 40 rounds</option><option value="0">Until bankruptcy</option></select><select id="olvl" aria-label="Computer difficulty"><option value="easy">Computer: easy</option><option value="hard">Computer: hard</option></select></div>':'<p>Waiting for the host to start…</p>')+
+ (host?'<div class="row"><select id="obots" aria-label="Computer players"><option value="0">No computer players</option><option value="1">1 computer</option><option value="2">2 computers</option><option value="3">3 computers</option></select><select id="olim" aria-label="Game length"><option value="20">Quick: 20 rounds</option><option value="40">Long: 40 rounds</option><option value="0">Until bankruptcy</option></select><select id="olvl" aria-label="Computer difficulty"><option value="easy">Computer: easy</option><option value="hard">Computer: hard</option></select><select id="otime" aria-label="Turn timer"><option value="30">Timer: 30 seconds</option><option value="60">Timer: 60 seconds</option><option value="90">Timer: 90 seconds</option><option value="0">Timer: off</option></select></div>':'<p>Waiting for the host to start…</p>')+
  '<div class="row" style="margin-top:6px">'+(host?'<button class="act main" id="ostart">Start game</button>':'')+'<button class="act" id="oleave">Leave room</button></div><div class="muted" id="oerr"></div>');
  list.forEach(([,q])=>{const d=document.createElement('div');d.className='item';d.textContent=(PIECES[q.pc]||PIECES[0])[0]+' '+String(q.name).slice(0,12);$('olist').append(d)});
- if(host){$('obots').value=keep.bots??'0';$('olim').value=keep.lim??'20';$('olvl').value=keep.lvl??'hard'}
+ if(host){$('obots').value=keep.bots??'0';$('olim').value=keep.lim??'20';$('olvl').value=keep.lvl??'hard';$('otime').value=keep.time??'60'}
  $('ocopy').onclick=()=>{const l=inviteLink();navigator.clipboard.writeText(l).then(()=>$('olink').textContent='Copied',()=>$('olink').textContent=l)};
  $('oleave').onclick=()=>{if(!host)api('DELETE','/lobby/'+pid).catch(()=>{});leave()};
  if(host)$('ostart').onclick=async()=>{const seats=list.map(([k,q])=>({id:k,name:String(q.name).slice(0,12),pc:q.pc,cpu:false}));seats.sort((a,b)=>(b.id===pid)-(a.id===pid));
   const free=[0,1,2,3].filter(k=>!seats.some(q=>q.pc===k));for(let b=0;b<+$('obots').value&&seats.length<4;b++)seats.push({name:['Marlin','Coral','Skipper'][b],pc:free.shift(),cpu:true});
   if(seats.length<2)return $('oerr').textContent='Wait for a friend, or add a computer player.';
   net.seats={};seats.forEach((q,i)=>{if(q.id)net.seats[q.id]=i;delete q.id});$('ostart').disabled=true;try{await api('PUT','/seats',net.seats)}catch(e){net.seats=null;$('ostart').disabled=false;return $('oerr').textContent='No connection. Try again.'}remember();
-  newGame(seats,+$('olim').value,$('olvl').value)}}
+  const secs=+$('otime').value;newGame(seats,+$('olim').value,$('olvl').value);st.timer=secs;done()}}
 function resume(){const n=JSON.parse(store('ib-room'));net=n;hideWin=false;
  if(n.role==='host'&&n.seats){try{st=JSON.parse(store(KEY+'-online'))}catch(e){st=null}if(!st)return leave();if(st.phase==='moving'||st.phase==='rolling')st.phase='end';busy=false;connect();screen='game';show();done()}
  else{st=null;connect();screen='setup';show();lobby()}}
