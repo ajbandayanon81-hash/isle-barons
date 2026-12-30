@@ -173,6 +173,11 @@ svg.ic{width:1.15em!important;height:1.15em!important;vertical-align:-.22em;flex
 .titem{display:flex;gap:6px;align-items:flex-start;text-align:left;line-height:1.25;padding:3px 0}
 .titem i{width:14px;height:14px;border-radius:4px;flex:none;margin-top:2px}.titem small{display:block;font-size:.8em;opacity:.8}
 .titem small.good{color:#15803d;font-weight:700;opacity:1}.titem small.bad{color:#b91c1c;font-weight:700;opacity:1}
+html.iphone #board{--bw:min(calc(100vw - 260px),calc(100vh - 16px - env(safe-area-inset-bottom,0px)));width:calc(var(--bw)*2.3);max-width:none;max-height:none;margin:calc(var(--bw)*-.65);flex:none;transform:scale(.43478);will-change:transform;padding:3.45cqw;gap:.345cqw;border-width:5px;border-radius:32px;box-shadow:0 14px 0 #7a5128,0 23px 32px #0005}
+@supports (height:100dvh){html.iphone #board{--bw:min(calc(100vw - 260px),calc(100dvh - 16px - env(safe-area-inset-bottom,0px)))}}
+html.iphone #board .sp{border-width:2px;box-shadow:0 5px 7px #0005}
+html.iphone #mid p{font-size:clamp(23px,2.2cqw,32px);border-radius:18px}
+html.iphone #actions button.act{font-size:clamp(28px,2.6cqw,39px);border-width:5px;border-radius:23px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Isle Barons"><meta name="theme-color" content="#cdebf2">
 </head><body>
@@ -428,11 +433,13 @@ function tile(i){const s=SP[i],o=st&&own(i),k=SIDE(i),name=i===0?'START':s.t==='
 
 let zoomOff=false,spotAt=[],boardKey='',walking=false,zoomT=null,lastOwn=null,lastRoll=false;
 try{zoomOff=localStorage.getItem(KEY+'-zoom')==='off'}catch(e){}
+const BIG=/iPhone|iPod/.test(navigator.userAgent)?2.3:1;
+if(BIG>1)document.documentElement.classList.add('iphone');
 const centre=i=>({x:cells[i].offsetLeft+cells[i].offsetWidth/2,y:cells[i].offsetTop+cells[i].offsetHeight/2});
 function camera(i){const b=$('board');clearTimeout(zoomT);
  if(i==null){b.style.transform='';return}
  if(zoomOff||still()||screen!=='game')return;const c=centre(i);
- b.style.transform='perspective(900px) rotateX(16deg) scale(2.3) translate('+(b.offsetWidth/2-c.x)*.85+'px,'+(b.offsetHeight/2-c.y)*.85+'px)'}
+ b.style.transform='perspective(900px) rotateX(16deg) scale('+2.3/BIG+') translate('+(b.offsetWidth/2-c.x)*.85+'px,'+(b.offsetHeight/2-c.y)*.85+'px)'}
 function place(n){const el=$('tok'+n),q=st.pl[n],b=$('board');if(!el||!b.clientWidth)return;const i=spotAt[n],c=centre(i);
  const nudge=[[.27,-.27],[-.27,.27],[-.27,.27],[.27,.27]][i/10]||[0,0];const here=st.pl.filter(p=>!p.out&&spotAt[p.i]===i).map(p=>p.i),k=here.indexOf(n),off=here.length>1?(k-(here.length-1)/2)*cells[i].offsetWidth*.24:0;
  el.style.left=(c.x+off*(i%10?1:.5)+nudge[0]*cells[i].offsetWidth)/b.clientWidth*100+'%';el.style.top=(c.y+nudge[1]*cells[i].offsetHeight)/b.clientHeight*100+'%';el.hidden=q.out}
