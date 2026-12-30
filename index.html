@@ -173,8 +173,9 @@ svg.ic{width:1.15em!important;height:1.15em!important;vertical-align:-.22em;flex
 .titem{display:flex;gap:6px;align-items:flex-start;text-align:left;line-height:1.25;padding:3px 0}
 .titem i{width:14px;height:14px;border-radius:4px;flex:none;margin-top:2px}.titem small{display:block;font-size:.8em;opacity:.8}
 .titem small.good{color:#15803d;font-weight:700;opacity:1}.titem small.bad{color:#b91c1c;font-weight:700;opacity:1}
-html.iphone #board{--bw:min(calc(100vw - 260px),calc(100vh - 16px - env(safe-area-inset-bottom,0px)));width:calc(var(--bw)*2.3);max-width:none;max-height:none;margin:calc(var(--bw)*-.65);flex:none;transform:scale(.43478);will-change:transform;padding:3.45cqw;gap:.345cqw;border-width:5px;border-radius:32px;box-shadow:0 14px 0 #7a5128,0 23px 32px #0005}
-@supports (height:100dvh){html.iphone #board{--bw:min(calc(100vw - 260px),calc(100dvh - 16px - env(safe-area-inset-bottom,0px)))}}
+html.iphone #bbox{--bw:min(calc(100vw - 260px),calc(100vh - 16px - env(safe-area-inset-bottom,0px)));width:var(--bw);height:var(--bw);position:relative;align-self:center;z-index:1;contain:layout}
+html.iphone #board{position:absolute;left:calc(var(--bw)*-.65);top:calc(var(--bw)*-.65);width:calc(var(--bw)*2.3);max-width:none;max-height:none;margin:0;transform:scale(.43478);will-change:transform;padding:3.45cqw;gap:.345cqw;border-width:5px;border-radius:32px;box-shadow:0 14px 0 #7a5128,0 23px 32px #0005}
+@supports (height:100dvh){html.iphone #bbox{--bw:min(calc(100vw - 260px),calc(100dvh - 16px - env(safe-area-inset-bottom,0px)))}}
 html.iphone #board .sp{border-width:2px;box-shadow:0 5px 7px #0005}
 html.iphone #mid p{font-size:clamp(23px,2.2cqw,32px);border-radius:18px}
 html.iphone #actions button.act{font-size:clamp(28px,2.6cqw,39px);border-width:5px;border-radius:23px}
@@ -201,8 +202,8 @@ X('wreck','Shipwreck'),S('Ember Peak',6),S('Lava Shore',6),H,S('Cinder Cay',6),F
 const PRICE=[[60,80],[120,120,140],[160,160,180],[200,200,220],[240,240,260],[280,280,300],[320,320,340],[370,400]];
 SP.forEach(s=>{if(s.t==='isle'){const set=SP.filter(o=>o.g===s.g&&o.t==='isle');s.price=PRICE[s.g][set.indexOf(s)];s.build=G[s.g][2]}});
 const LV=['','Nipa hut','Beach cottage','Villa','Grand resort'],MULT=[1,5,12,22,32];
-const DECK={bottle:{n:'Message in a Bottle',e:'bottle',cards:[['A dolphin guides you home. Sail to Start.','go'],['Fair winds. Move ahead 3.','move',3],['Strong current. Drift back 2.','move',-2],['A squall wrecks your boat.','wreck'],['A tailwind! Move ahead 5.','move',5],['A friendly fisher gives you a Rescue Boat. Keep it to escape one shipwreck.','boat'],['You follow a treasure map. Move ahead 2.','move',2],['You drop your compass. Go back 3.','move',-3],['A sea turtle shows a shortcut. Move ahead 6.','move',6],['A pearl washes up in your net. Collect $80.','cash',80],['Your anchor is lost. Pay $60.','cash',-60],['A message says the party is at Start. Sail there.','go'],['The tide carries you back 1.','move',-1],['You help a stranded sailor. Collect $120.','cash',120]]},
- chest:{n:'Village Chest',e:'chest',cards:[['Fiesta raffle winner! Collect $150.','cash',150],['Good coconut harvest. Collect $100.','cash',100],['Your roof needs repairs. Pay $75.','cash',-75],['Harbor fee is due. Pay $100.','cash',-100],['Village permit renewal. Pay $50.','cash',-50],["It's your birthday! Each player gives you $20.",'gift',20],['You sold dried fish at the market. Collect $50.','cash',50],['Your mango trees are full. Collect $120.','cash',120],['You host a beach party. Pay $80.','cash',-80],['The village votes you best neighbor. Each player gives you $10.','gift',10],['A goat ate your garden. Pay $40.','cash',-40],['You win the boat race. Collect $200.','cash',200],['Time to repaint the dock. Pay $60.','cash',-60],['Tourists love your village. Collect $90.','cash',90],['Clinic visit. Pay $70.','cash',-70]]}};
+const DECK={bottle:{n:'Message in a Bottle',e:'bottle',cards:[['A dolphin guides you home. Sail to Start.','go'],['Fair winds. Move ahead 3.','move',3],['Strong current. Drift back 2.','move',-2],['A squall wrecks your boat.','wreck'],['A tailwind! Move ahead 5.','move',5],['A friendly fisher gives you a Rescue Boat. Keep it to escape one shipwreck.','boat'],['You follow a treasure map. Move ahead 2.','move',2],['You drop your compass. Go back 3.','move',-3],['A sea turtle shows a shortcut. Move ahead 6.','move',6],['A pearl washes up in your net. Collect $80.','cash',80],['Your anchor is lost. Pay $60.','cash',-60],['A message says the party is at Start. Sail there.','go'],['The tide carries you back 1.','move',-1],['You help a stranded sailor. Collect $120.','cash',120],['Sail to the nearest ferry. If someone owns it, pay double rent.','ferry'],['Visit Star Haven.','to',39]]},
+ chest:{n:'Village Chest',e:'chest',cards:[['Fiesta raffle winner! Collect $150.','cash',150],['Good coconut harvest. Collect $100.','cash',100],['Your roof needs repairs. Pay $75.','cash',-75],['Boat registration is due. Pay $100.','cash',-100],['Village permit renewal. Pay $50.','cash',-50],["It's your birthday! Each player gives you $20.",'gift',20],['You sold dried fish at the market. Collect $50.','cash',50],['Your mango trees are full. Collect $120.','cash',120],['You host a beach party. Pay $80.','cash',-80],['The village votes you best neighbor. Each player gives you $10.','gift',10],['A goat ate your garden. Pay $40.','cash',-40],['You win the boat race. Collect $200.','cash',200],['Time to repaint the dock. Pay $60.','cash',-60],['Tourists love your village. Collect $90.','cash',90],['Clinic visit. Pay $70.','cash',-70],['Typhoon damage. Pay $25 for each hut, $50 per cottage, $75 per villa and $100 per grand resort you own.','repairs',25]]}};
 const PC=['#e11d48','#2563eb','#15803d','#9333ea'],PIECES=[['','Boat'],['','Turtle'],['','Crab'],['','Coconut']],KEY='isle-barons-v3',$=id=>document.getElementById(id);
 const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const turned=()=>matchMedia('(orientation:portrait) and (hover:none) and (pointer:coarse)').matches;
@@ -300,9 +301,9 @@ function thrown(){const p=cur(),[a,b]=st.dice,d=a===b;st.debtTo=null;
 function move(n){const p=cur(),step=Math.sign(n);let left=Math.abs(n);busy=true;st.phase='moving';
  (function walk(){if(!left){busy=false;hopper=null;return land()}left--;p.pos=(p.pos+step+40)%40;if(p.pos===0&&step>0){p.cash+=200;log(p.name+' passed Start: +$200.')}hopper=p.i;draw();later(walk,still()?30:250)})()}
 function wreck(){const p=cur();p.wrecks=(p.wrecks||0)+1;p.jump=p.pos;p.pos=10;p.stuck=1;st.again=false;st.dbl=0;st.phase='end';log(p.name+' is shipwrecked at Calm Cove.')}
-function land(){const p=cur(),i=p.pos,s=SP[i],o=own(i);st.phase='end';
+function land(){const p=cur(),i=p.pos,s=SP[i],o=own(i),twice=p.twice?2:1;p.twice=0;st.phase='end';
  if(s.price){if(!o){st.phase='buy';st.modal={type:'deed',i,kind:'buy'}}
-   else if(o.p!==p.i){const r=rent(i),q=st.pl[o.p];
+   else if(o.p!==p.i){const r=rent(i)*twice,q=st.pl[o.p];
      if(r){p.cash-=r;q.cash+=r;st.debtTo=o.p;p.paid=(p.paid||0)+r;q.earn=(q.earn||0)+r;log(p.name+' paid $'+r+' rent to '+q.name+'.')}else log(s.n+' is mortgaged. No rent.');
      st.modal={type:'deed',i,kind:'rent',r,from:p.i,to:o.p}}}
  else if(s.t==='wreck')wreck();
@@ -315,6 +316,9 @@ function okCard(){const m=st.modal,c=DECK[m.deck].cards[m.k],p=cur();st.modal=nu
  else if(c[1]==='boat')p.boat=1;
  else if(c[1]==='gift')st.pl.forEach(q=>{if(q!==p&&!q.out){const x=Math.min(c[2],Math.max(0,q.cash));q.cash-=x;p.cash+=x}});
  else if(c[1]==='wreck')wreck();
+ else if(c[1]==='repairs'){const x=c[2]*ids(p.i).reduce((a,i)=>a+own(i).lv,0);p.cash-=x;st.debtTo=null;p.paid=(p.paid||0)+x;log(x?p.name+' paid $'+x+' for typhoon repairs.':p.name+' has no buildings to repair.')}
+ else if(c[1]==='ferry'){p.twice=1;let n=1;while(SP[(p.pos+n)%40].t!=='ferry')n++;return move(n)}
+ else if(c[1]==='to')return move((c[2]-p.pos+40)%40);
  else return move(c[1]==='go'?40-p.pos:c[2]);
  done()}
 function okRent(){const m=st.modal;st.modal=null;done();if(m.r)coins(m.from,m.to)}
@@ -434,7 +438,10 @@ function tile(i){const s=SP[i],o=st&&own(i),k=SIDE(i),name=i===0?'START':s.t==='
 let zoomOff=false,spotAt=[],boardKey='',walking=false,zoomT=null,lastOwn=null,lastRoll=false;
 try{zoomOff=localStorage.getItem(KEY+'-zoom')==='off'}catch(e){}
 const BIG=/iPhone|iPod/.test(navigator.userAgent)?2.3:1;
-if(BIG>1)document.documentElement.classList.add('iphone');
+if(BIG>1){document.documentElement.classList.add('iphone');
+ const b=$('board'),w=document.createElement('div');w.id='bbox';b.before(w);w.append(b);
+ const settle=()=>setTimeout(()=>[document.documentElement,document.body,$('game')].forEach(e=>e.scrollTop=e.scrollLeft=0),350);
+ ['resize','orientationchange','pageshow'].forEach(n=>addEventListener(n,settle))}
 const centre=i=>({x:cells[i].offsetLeft+cells[i].offsetWidth/2,y:cells[i].offsetTop+cells[i].offsetHeight/2});
 function camera(i){const b=$('board');clearTimeout(zoomT);
  if(i==null){b.style.transform='';return}
