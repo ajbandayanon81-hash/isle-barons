@@ -331,6 +331,20 @@ html.iphone .dicebtn .hint{font-size:clamp(23px,2.4cqw,35px)}
 .tf.corner{gap:calc(var(--h)*.01)}
 .tf.corner .nm{font-size:calc(var(--w)*.108);max-width:80%}
 .tf.corner .pr{font-size:calc(var(--w)*.095);box-shadow:none;background:none;margin:0;padding:0}
+
+/* island weather: a soft tint and one moving layer, light enough for phones */
+#sky{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;transition:background-color 1.2s}
+#sky i{position:absolute;inset:-240px 0 0 -240px;display:none;will-change:transform}
+#sky.wx-tourist{background:radial-gradient(circle at 12% 0,#fff3a866,#ffb02e1f 45%,#fff0 75%)}
+#sky.wx-rain{background-color:#0b2a4a3d}#sky.wx-rain i{display:block;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M20 5l-6 22M70 40l-6 22M105 8l-6 22M40 75l-6 22M95 85l-6 22' stroke='%23e8f6ff' stroke-width='1.8' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E");animation:fall .55s linear infinite}
+#sky.wx-storm{background-color:#07172e6b}#sky.wx-storm i{display:block;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M20 5l-6 22M70 40l-6 22M105 8l-6 22M40 75l-6 22M95 85l-6 22' stroke='%23e8f6ff' stroke-width='1.8' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E");background-size:90px 90px;transform-origin:0 0;animation:gale .32s linear infinite}
+#sky.wx-waves{background-color:#06365c3d;animation:swell 2.4s ease-in-out infinite alternate}
+#sky.wx-wind i{display:block;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Cpath d='M10 30q40-8 80 0M130 90q45-9 90 0M40 135q30-6 60 0' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E");animation:breeze 1.6s linear infinite}
+@keyframes fall{from{transform:translate(0,0)}to{transform:translate(-33px,120px)}}
+@keyframes gale{from{transform:translate(0,0)}to{transform:translate(-90px,180px)}}
+@keyframes breeze{from{transform:translate(0,0)}to{transform:translate(240px,0)}}
+@keyframes swell{to{background-color:#06365c66}}
+#sky.wx-waves i{display:block;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cpath d='M10 30q12-12 24 0t24 0M130 90q12-12 24 0t24 0t24 0' fill='none' stroke='%23eafcff' stroke-width='3' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E");animation:breeze 2.6s linear infinite}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Isle Barons"><meta name="theme-color" content="#cdebf2">
 </head><body>
@@ -368,7 +382,24 @@ const setOf=i=>SP.map((s,j)=>j).filter(j=>SP[j].t==='isle'&&SP[j].g===SP[i].g);
 const fullSet=(p,i)=>setOf(i).every(j=>own(j)?.p===p);
 const half=i=>SP[i].price/2,lift=i=>Math.ceil(half(i)*11/10);
 const baseRent=i=>Math.round(SP[i].price*.1);
-function rent(i){const s=SP[i],o=own(i);if(o.m)return 0;
+/* Island weather (optional): name, what it does, how often it comes up */
+const SKY={calm:['☀️','Calm day','Normal rules',3],tourist:['🏖️','Tourist season','Rent +25%',2],rain:['🌧️','Rainy days','Rent −25%',2],
+ waves:['🌊','Big waves','No ferry rent',1.5],wind:['💨','Fair winds','Start pays $300',1.5],storm:['🌀','Typhoon','$25 per building',.6]};
+const sky=()=>st.wx?st.sky||'calm':'calm';
+const startPay=()=>sky()==='wind'?300:200;
+function rent(i){const k=sky(),r=baseDue(i);return k==='tourist'?Math.round(r*1.25):k==='rain'?Math.round(r*.75):k==='waves'&&SP[i].t==='ferry'?0:r}
+/* every 3 rounds the sky changes; a typhoon only from round 7, and never the same weather twice in a row */
+function newSky(){const list=Object.keys(SKY).filter(k=>k!==st.sky&&!(k==='storm'&&st.round<7));let n=Math.random()*list.reduce((a,k)=>a+SKY[k][3],0);
+ st.sky=list.find(k=>(n-=SKY[k][3])<0)||'calm';const w=SKY[st.sky];log(w[0]+' Weather: '+w[1]+'. '+w[2]+'.');
+ if(st.sky==='storm')st.pl.forEach(q=>{if(q.out)return;const due=25*ids(q.i).reduce((a,i)=>a+own(i).lv,0),x=Math.min(due,Math.max(0,q.cash));if(!x)return;q.cash-=x;q.paid=(q.paid||0)+x;log(q.name+' paid $'+x+' for typhoon damage.')})}
+/* cards come from a shuffled pile: none repeats until the pile is used up */
+function drawCard(t){const all=DECK[t].cards,held=st.pl.some(q=>q.boat),ok=k=>!(held&&all[k][1]==='boat');st.piles??={};st.lastCard??={};
+ let pile=(st.piles[t]||[]).filter(ok);
+ if(!pile.length){pile=all.map((c,k)=>k).filter(ok);for(let i=pile.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pile[i],pile[j]]=[pile[j],pile[i]]}
+  /* the card just drawn never opens the new pile */
+  if(pile.length>1&&pile[pile.length-1]===st.lastCard[t])pile.unshift(pile.pop())}
+ const k=pile.pop();st.piles[t]=pile;return st.lastCard[t]=k}
+function baseDue(i){const s=SP[i],o=own(i);if(o.m)return 0;
  if(s.t==='util')return (st.dice[0]+st.dice[1])*(SP.filter((x,j)=>x.t==='util'&&own(j)?.p===o.p).length>1?10:4);
  if(s.t==='ferry')return 25*2**(SP.filter((x,j)=>x.t==='ferry'&&own(j)?.p===o.p).length-1);
  return o.lv?baseRent(i)*MULT[o.lv]:baseRent(i)*(fullSet(o.p,i)?2:1)}
@@ -441,8 +472,8 @@ function cpuOffer(){const p=cur();if(st.offered===st.round+':'+p.i)return false;
  return false}
 
 /* turns */
-function newGame(seats,limit,level){gid++;clearTimeout(aiT);busy=false;trade=peek=sheet=bm=null;screen='game';show();
- st={pl:seats.map((s,i)=>({...s,i,cash:1500,pos:0,stuck:0,boat:0,out:false})),own:{},turn:0,round:1,limit,level:level||'hard',phase:'roll',dbl:0,again:false,dice:[1,1],log:[],msg:'',over:false,modal:null,debtTo:null};
+function newGame(seats,limit,level,wx){gid++;clearTimeout(aiT);busy=false;trade=peek=sheet=bm=null;screen='game';show();
+ st={pl:seats.map((s,i)=>({...s,i,cash:1500,pos:0,stuck:0,boat:0,out:false})),own:{},turn:0,round:1,limit,level:level||'hard',phase:'roll',dbl:0,again:false,dice:[1,1],log:[],msg:'',over:false,modal:null,debtTo:null,wx:!!wx,sky:'calm',piles:{},lastCard:{}};
  log(cur().name+' goes first.');done()}
 function roll(){if(busy||st.modal||st.phase!=='roll'||st.over)return;busy=true;st.phase='rolling';st.dice=[1+Math.random()*6|0,1+Math.random()*6|0];st.rolls=(st.rolls||0)+1;sfx('dice');draw();later(()=>{busy=false;thrown()},still()?0:800)}
 function thrown(){const p=cur(),[a,b]=st.dice,d=a===b;st.debtTo=null;
@@ -451,18 +482,17 @@ function thrown(){const p=cur(),[a,b]=st.dice,d=a===b;st.debtTo=null;
  else{st.dbl=d?st.dbl+1:0;st.again=d;if(st.dbl===3){wreck();return done()}}
  log(p.name+' rolled '+(a+b)+(d?' (doubles)':'')+'.');busy=true;st.phase='moving';draw();later(()=>{busy=false;move(a+b)},still()?0:1250)}
 function move(n){const p=cur(),step=Math.sign(n);let left=Math.abs(n);busy=true;st.phase='moving';
- function walk(){if(!left){busy=false;hopper=null;st.go=0;return land()}left--;p.pos=(p.pos+step+40)%40;if(p.pos===0&&step>0){p.cash+=200;log(p.name+' passed Start: +$200.')}hopper=p.i;draw();later(walk,still()?30:250)}
+ function walk(){if(!left){busy=false;hopper=null;st.go=0;return land()}left--;p.pos=(p.pos+step+40)%40;if(p.pos===0&&step>0){p.cash+=startPay();log(p.name+' passed Start: +$'+startPay()+'.')}hopper=p.i;draw();later(walk,still()?30:250)}
  if(still()||zoomOff)return walk();st.go=1;draw();later(walk,650)}
 function wreck(){const p=cur();p.wrecks=(p.wrecks||0)+1;p.jump=p.pos;p.pos=10;p.stuck=1;st.again=false;st.dbl=0;st.phase='end';log(p.name+' is shipwrecked at Calm Cove.')}
 function land(){const p=cur(),i=p.pos,s=SP[i],o=own(i),twice=p.twice?2:1;p.twice=0;st.phase='end';
  if(s.price){if(!o){st.phase='buy';st.modal={type:'deed',i,kind:'buy'}}
    else if(o.p!==p.i){const r=rent(i)*twice,q=st.pl[o.p];
-     if(r){p.cash-=r;q.cash+=r;st.debtTo=o.p;p.paid=(p.paid||0)+r;q.earn=(q.earn||0)+r;log(p.name+' paid $'+r+' rent to '+q.name+'.')}else log(s.n+' is mortgaged. No rent.');
+     if(r){p.cash-=r;q.cash+=r;st.debtTo=o.p;p.paid=(p.paid||0)+r;q.earn=(q.earn||0)+r;log(p.name+' paid $'+r+' rent to '+q.name+'.')}else log(o.m?s.n+' is mortgaged. No rent.':'Big waves: no ferry rent.');
      st.modal={type:'deed',i,kind:'rent',r,from:p.i,to:o.p}}}
  else if(s.t==='wreck')wreck();
  else if(s.t==='fee'){p.cash-=s.fee;p.paid=(p.paid||0)+s.fee;st.debtTo=null;log(p.name+' paid $'+s.fee+' for '+s.n+'.')}
- else if(DECK[s.t]){const held=st.pl.some(q=>q.boat),list=DECK[s.t].cards.map((c,k)=>k).filter(k=>!(held&&DECK[s.t].cards[k][1]==='boat'));
-   st.modal={type:'card',deck:s.t,k:list[Math.random()*list.length|0]}}
+ else if(DECK[s.t])st.modal={type:'card',deck:s.t,k:drawCard(s.t)};
  done()}
 function okCard(){const m=st.modal,c=DECK[m.deck].cards[m.k],p=cur();st.modal=null;log(p.name+': '+c[0]);
  if(c[1]==='cash'){p.cash+=c[2];if(c[2]<0){st.debtTo=null;p.paid=(p.paid||0)-c[2]}}
@@ -484,6 +514,7 @@ function end(){if(st.over||st.modal||st.phase!=='end'||(cur().cash<0&&!cur().out
  ids(was).forEach(i=>{const o=own(i);if(!o.m)return;if(o.fresh)o.fresh=false;else if(--o.m===0){delete st.own[i];news.push(SP[i].n+' went back to the bank.')}});
  do{st.turn=(st.turn+1)%st.pl.length}while(cur().out);
  if(st.turn<=was&&++st.round>st.limit&&st.limit){st.round--;return finish()}
+ if(st.wx&&st.turn<=was&&(st.round-1)%3===0)newSky();
  st.phase='roll';st.dbl=0;st.again=false;st.debtTo=null;news.forEach(log);log(cur().name+"'s turn."+(news.length?' '+news.join(' '):''));done()}
 function bankrupt(){const p=cur();if(st.debtTo!=null)st.pl[st.debtTo].cash+=p.cash;p.cash=0;p.boat=0;p.out=true;p.outAt=st.round*10+st.pl.filter(q=>q.out).length;ids(p.i).forEach(i=>delete st.own[i]);log(p.name+' went bankrupt.');st.again=false;st.phase='end';end()}
 function finish(){const w=st.pl.filter(p=>!p.out).sort((a,b)=>worth(b.i)-worth(a.i))[0];st.over=true;st.modal={type:'win',w:w.i};log(w.name+' wins with $'+worth(w.i)+' net worth!');done();sfx('win');confetti()}
@@ -1051,7 +1082,12 @@ function bidState(q){const m=st.modal;if(m?.type!=='auction'||q.out)return '';
  return '<span class="bs '+k+'">'+t+'</span>'}
 /* news shows briefly at the top of the screen; the round number sits in a corner */
 let newsSeen=null,newsKey='',newsT=null;
-function chips(){let r=$('round');if(!r){r=document.createElement('div');r.id='round';$('game').append(r)}r.textContent='Round '+st.round+(st.limit?'/'+st.limit:'')}
+function chips(){let r=$('round');if(!r){r=document.createElement('div');r.id='round';$('game').append(r)}r.textContent='Round '+st.round+(st.limit?'/'+st.limit:'')+(st.wx?' · '+SKY[sky()][0]+' '+(sky()==='calm'?SKY.calm[1]:SKY[sky()][2]):'');weather()}
+let skyKey=null,skyGame=null;
+function weather(){let el=$('sky');if(!el){el=document.createElement('div');el.id='sky';el.setAttribute('aria-hidden','true');el.innerHTML='<i></i>';$('game').append(el)}
+ const k=sky(),fresh=skyGame!==gid+':'+(net?.code||'');el.className='wx-'+k;
+ if(!fresh&&k!==skyKey){const w=SKY[k],g=gid;setTimeout(()=>{if(g===gid)banner(w[0]+' '+w[1])},1600)}
+ skyKey=k;skyGame=gid+':'+(net?.code||'')}
 function toasts(){const key=gid+':'+(net?.code||''),list=st.log,old=newsSeen;newsSeen=[list.length,list[0],list[1]];
  if(key!==newsKey){newsKey=key;return}if(!old||screen!=='game')return;
  let k=0;while(k<list.length&&!(list[k]===old[1]&&list[k+1]===old[2]))k++;
@@ -1227,13 +1263,13 @@ function title(){const el=$('title');el.innerHTML=art(4,'')+'<h1>Isle Barons</h1
  button(r,'New game',setup,!st||st.over);button(r,'Play online',()=>online())}
 function setup(){const el=$('setup');screen='setup';show();
  el.innerHTML='<div class="panel"><h2>Players</h2>'+[0,1,2,3].map(i=>'<div class="seat"><input type="text" id="n'+i+'" maxlength="12" aria-label="Player '+(i+1)+' name" value="'+['Player 1','Marlin','Coral','Skipper'][i]+'">'+picker('s'+i,i)+'<select id="k'+i+'" aria-label="Player '+(i+1)+' type"><option value="h">Person</option><option value="c">Computer</option><option value="x">Empty</option></select></div>').join('')+
- '<div class="row"><select id="lim" aria-label="Game length"><option value="30">Quick: 30 rounds</option><option value="50">Long: 50 rounds</option><option value="0">Until bankruptcy</option></select><select id="lvl" aria-label="Computer difficulty"><option value="easy">Computer: easy</option><option value="hard">Computer: hard</option></select><button class="act main" id="go">Start game</button><button class="act" id="back">Back</button></div><div class="muted" id="err">'+(st&&!st.over?'Starting a new game replaces your saved one.':'')+'</div></div>';
+ '<div class="row"><select id="lim" aria-label="Game length"><option value="30">Quick: 30 rounds</option><option value="50">Long: 50 rounds</option><option value="0">Until bankruptcy</option></select><select id="lvl" aria-label="Computer difficulty"><option value="easy">Computer: easy</option><option value="hard">Computer: hard</option></select><select id="wx" aria-label="Island weather"><option value="">Island weather: Off</option><option value="1">Island weather: On</option></select><button class="act main" id="go">Start game</button><button class="act" id="back">Back</button></div><div class="muted" id="err">'+(st&&!st.over?'Starting a new game replaces your saved one.':'')+'</div></div>';
  ['h','c','x','x'].forEach((v,i)=>$('k'+i).value=v);
  $('back').onclick=()=>{screen='title';title();show()};
  $('go').onclick=()=>{const seats=[0,1,2,3].filter(i=>$('k'+i).value!=='x').map(i=>({name:$('n'+i).value.trim()||'Player '+(i+1),cpu:$('k'+i).value==='c',pc:+$('s'+i).value}));
   if(seats.length<2){$('err').textContent='Choose at least 2 players.';return}
   if(new Set(seats.map(x=>x.pc)).size<seats.length){$('err').textContent='Each player needs a different piece.';return}
-  newGame(seats,+$('lim').value,$('lvl').value)}}
+  newGame(seats,+$('lim').value,$('lvl').value,$('wx').value)}}
 /* ---------- soft music and waves, made in the browser ---------- */
 let musicOff=false,mg=null,note=0;
 try{musicOff=localStorage.getItem(KEY+'-music')==='off'}catch(e){}
@@ -1366,19 +1402,19 @@ function online(code,db){const known=db||DB_URL||store('ib-db')||'';
    room.lobby=r.lobby}catch(e){net=null;return fail('Could not reach the database. Check the address and your connection.')}
   st=null;remember();connect();lobby()}}
 function lobby(){if(!net)return;const list=Object.entries(room.lobby).sort((a,b)=>a[1].t-b[1].t).slice(0,4),host=net.role==='host';
- const keep={bots:$('obots')?.value,lim:$('olim')?.value,lvl:$('olvl')?.value,time:$('otime')?.value};
+ const keep={bots:$('obots')?.value,lim:$('olim')?.value,lvl:$('olvl')?.value,time:$('otime')?.value,wx:$('owx')?.value};
  const el=panel('<h2>Room code: '+esc(net.code)+'</h2><div class="row"><button class="act" id="ocopy">Copy invite link</button><span class="muted" id="olink"></span></div><div id="olist"></div>'+
- (host?'<div class="row"><select id="obots" aria-label="Computer players"><option value="0">No computer players</option><option value="1">1 computer</option><option value="2">2 computers</option><option value="3">3 computers</option></select><select id="olim" aria-label="Game length"><option value="30">Quick: 30 rounds</option><option value="50">Long: 50 rounds</option><option value="0">Until bankruptcy</option></select><select id="olvl" aria-label="Computer difficulty"><option value="easy">Computer: easy</option><option value="hard">Computer: hard</option></select><select id="otime" aria-label="Turn timer"><option value="30">Timer: 30 seconds</option><option value="60">Timer: 60 seconds</option><option value="90">Timer: 90 seconds</option><option value="0">Timer: off</option></select></div>':'<p>Waiting for the host to start…</p>')+
+ (host?'<div class="row"><select id="obots" aria-label="Computer players"><option value="0">No computer players</option><option value="1">1 computer</option><option value="2">2 computers</option><option value="3">3 computers</option></select><select id="olim" aria-label="Game length"><option value="30">Quick: 30 rounds</option><option value="50">Long: 50 rounds</option><option value="0">Until bankruptcy</option></select><select id="olvl" aria-label="Computer difficulty"><option value="easy">Computer: easy</option><option value="hard">Computer: hard</option></select><select id="owx" aria-label="Island weather"><option value="">Island weather: Off</option><option value="1">Island weather: On</option></select><select id="otime" aria-label="Turn timer"><option value="30">Timer: 30 seconds</option><option value="60">Timer: 60 seconds</option><option value="90">Timer: 90 seconds</option><option value="0">Timer: off</option></select></div>':'<p>Waiting for the host to start…</p>')+
  '<div class="row" style="margin-top:6px">'+(host?'<button class="act main" id="ostart">Start game</button>':'')+'<button class="act" id="oleave">Leave room</button></div><div class="muted" id="oerr"></div>');
  list.forEach(([,q])=>{const d=document.createElement('div');d.className='item';d.innerHTML='<span class="pc">'+figure(PIECES[q.pc]?q.pc:0,'#64748b')+'</span>'+esc(String(q.name).slice(0,12));$('olist').append(d)});
- if(host){$('obots').value=keep.bots??'0';$('olim').value=keep.lim??'30';$('olvl').value=keep.lvl??'hard';$('otime').value=keep.time??'60'}
+ if(host){$('obots').value=keep.bots??'0';$('olim').value=keep.lim??'30';$('olvl').value=keep.lvl??'hard';$('otime').value=keep.time??'60';$('owx').value=keep.wx??''}
  $('ocopy').onclick=()=>{const l=inviteLink();navigator.clipboard.writeText(l).then(()=>$('olink').textContent='Copied',()=>$('olink').textContent=l)};
  $('oleave').onclick=()=>{if(!host)api('DELETE','/lobby/'+pid).catch(()=>{});leave()};
  if(host)$('ostart').onclick=async()=>{const seats=list.map(([k,q])=>({id:k,name:String(q.name).slice(0,12),pc:q.pc,cpu:false}));seats.sort((a,b)=>(b.id===pid)-(a.id===pid));
   const free=[0,1,2,3].filter(k=>!seats.some(q=>q.pc===k));for(let b=0;b<+$('obots').value&&seats.length<4;b++)seats.push({name:['Marlin','Coral','Skipper'][b],pc:free.shift(),cpu:true});
   if(seats.length<2)return $('oerr').textContent='Wait for a friend, or add a computer player.';
   net.seats={};seats.forEach((q,i)=>{if(q.id)net.seats[q.id]=i;delete q.id});$('ostart').disabled=true;try{await api('PUT','/seats',net.seats)}catch(e){net.seats=null;$('ostart').disabled=false;return $('oerr').textContent='No connection. Try again.'}remember();
-  const secs=+$('otime').value;newGame(seats,+$('olim').value,$('olvl').value);st.timer=secs;done()}}
+  const secs=+$('otime').value;newGame(seats,+$('olim').value,$('olvl').value,$('owx').value);st.timer=secs;done()}}
 function resume(){const n=JSON.parse(store('ib-room'));net=n;hideWin=false;
  if(n.role==='host'&&n.seats){try{st=JSON.parse(store(KEY+'-online'))}catch(e){st=null}if(!st)return leave();if(st.phase==='moving'||st.phase==='rolling')st.phase='end';busy=false;connect();screen='game';show();done()}
  else{st=null;connect();screen='setup';show();lobby()}}
