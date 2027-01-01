@@ -451,7 +451,8 @@ function thrown(){const p=cur(),[a,b]=st.dice,d=a===b;st.debtTo=null;
  else{st.dbl=d?st.dbl+1:0;st.again=d;if(st.dbl===3){wreck();return done()}}
  log(p.name+' rolled '+(a+b)+(d?' (doubles)':'')+'.');busy=true;st.phase='moving';draw();later(()=>{busy=false;move(a+b)},still()?0:1250)}
 function move(n){const p=cur(),step=Math.sign(n);let left=Math.abs(n);busy=true;st.phase='moving';
- (function walk(){if(!left){busy=false;hopper=null;return land()}left--;p.pos=(p.pos+step+40)%40;if(p.pos===0&&step>0){p.cash+=200;log(p.name+' passed Start: +$200.')}hopper=p.i;draw();later(walk,still()?30:250)})()}
+ function walk(){if(!left){busy=false;hopper=null;st.go=0;return land()}left--;p.pos=(p.pos+step+40)%40;if(p.pos===0&&step>0){p.cash+=200;log(p.name+' passed Start: +$200.')}hopper=p.i;draw();later(walk,still()?30:250)}
+ if(still()||zoomOff)return walk();st.go=1;draw();later(walk,650)}
 function wreck(){const p=cur();p.wrecks=(p.wrecks||0)+1;p.jump=p.pos;p.pos=10;p.stuck=1;st.again=false;st.dbl=0;st.phase='end';log(p.name+' is shipwrecked at Calm Cove.')}
 function land(){const p=cur(),i=p.pos,s=SP[i],o=own(i),twice=p.twice?2:1;p.twice=0;st.phase='end';
  if(s.price){if(!o){st.phase='buy';st.modal={type:'deed',i,kind:'buy'}}
@@ -704,9 +705,14 @@ if(BIG>1){document.documentElement.classList.add('iphone');
  ['resize','orientationchange','pageshow'].forEach(n=>addEventListener(n,settle))}
 const centre=i=>({x:cells[i].offsetLeft+cells[i].offsetWidth/2,y:cells[i].offsetTop+cells[i].offsetHeight/2});
 function seaCam(t){camT=t;const e=document.querySelector('.seacam');if(e)e.style.transform=t}
+/* one pace for the board and the sea, so they always glide together */
+const GLIDE='cubic-bezier(.45,0,.25,1)';
+function pace(t){[$('board'),document.querySelector('.seacam')].forEach(e=>{if(e)e.style.transition='transform '+t})}
 function camera(i){const b=$('board');clearTimeout(zoomT);
- if(i==null){b.style.transform='';seaCam('');return}
+ if(i==null){if(b.style.transform)pace('1s '+GLIDE);b.style.transform='';seaCam('');return}
  if(zoomOff||still()||screen!=='game')return;const c=centre(i);
+ /* soft zoom in, then an even slide that keeps up with the hops */
+ pace(!b.style.transform?'.75s '+GLIDE:walking?'.3s linear':'.6s '+GLIDE);
  const dx=(b.offsetWidth/2-c.x)*.85,dy=(b.offsetHeight/2-c.y)*.85;
  b.style.transform='perspective(900px) rotateX(16deg) scale('+2.3/BIG+') translate('+dx+'px,'+dy+'px)';
  seaCam('perspective(900px) rotateX(16deg) scale(2.3) translate('+dx/BIG+'px,'+dy/BIG+'px)')}
@@ -723,7 +729,7 @@ function heldTile(){if(!st||st.over)return null;const m=st.modal;
  if(st.phase==='buy')return cur().pos;
  return celebrating()&&st.phase==='end'?pin.i:null}
 function walkPieces(){if(walking||!st)return;const q=st.pl.find(p=>!p.out&&spotAt[p.i]!==p.pos);
- if(!q){clearTimeout(zoomT);if(bm||picking()){camera(null);return}const h=heldTile();if(h!=null){holding=true;camera(h);return}zoomT=setTimeout(()=>camera(null),holding?150:700);holding=false;return}
+ if(!q){clearTimeout(zoomT);if(bm||picking()){camera(null);return}if(st.go&&st.phase==='moving'){camera(st.pl[st.turn].pos);return}const h=heldTile();if(h!=null){holding=true;camera(h);return}zoomT=setTimeout(()=>camera(null),holding?400:900);holding=false;return}
  const wrecked=q.pos===10&&q.stuck&&q.jump!=null,leap=wrecked&&spotAt[q.i]===q.jump;
  const from=spotAt[q.i];
  const goal=wrecked?q.jump:q.pos,ahead=(goal-spotAt[q.i]+40)%40;spotAt[q.i]=leap?10:(spotAt[q.i]+(ahead>35?39:1))%40;
