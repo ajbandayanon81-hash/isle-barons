@@ -176,7 +176,7 @@ svg.ic{width:1.15em!important;height:1.15em!important;vertical-align:-.22em;flex
 html.iphone #bbox{--bw:min(calc(100vw - 260px),calc(100vh - 16px - env(safe-area-inset-bottom,0px)));width:var(--bw);height:var(--bw);position:relative;align-self:center;z-index:1;contain:layout}
 html.iphone #board{position:absolute;left:calc(var(--bw)*-.65);top:calc(var(--bw)*-.65);width:calc(var(--bw)*2.3);max-width:none;max-height:none;margin:0;transform:scale(.43478);will-change:transform;padding:3.45cqw;gap:.345cqw;border-width:5px;border-radius:32px;box-shadow:0 14px 0 #7a5128,0 23px 32px #0005}
 @supports (height:100dvh){html.iphone #bbox{--bw:min(calc(100vw - 260px),calc(100dvh - 16px - env(safe-area-inset-bottom,0px)))}}
-html.iphone #board .sp{border-width:2px;box-shadow:0 5px 7px #0005}
+html.iphone #board .sp{border-width:2px}
 html.iphone #mid p{font-size:clamp(23px,2.2cqw,32px);border-radius:18px}
 html.iphone #actions button.act{font-size:clamp(28px,2.6cqw,39px);border-width:5px;border-radius:23px}
 .rbn.b.p0{clip-path:polygon(0% 0%,100% 0%,100% 100%,50% 50%,0% 100%)}
@@ -345,6 +345,9 @@ html.iphone .dicebtn .hint{font-size:clamp(23px,2.4cqw,35px)}
 @keyframes breeze{from{transform:translate(0,0)}to{transform:translate(240px,0)}}
 @keyframes swell{to{background-color:#06365c66}}
 #sky.wx-waves i{display:block;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cpath d='M10 30q12-12 24 0t24 0M130 90q12-12 24 0t24 0t24 0' fill='none' stroke='%23eafcff' stroke-width='3' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E");animation:breeze 2.6s linear infinite}
+
+/* tiles bedded in the sand: a little heaped rim and a soft shadow (highlighted tiles keep their glow) */
+#board .sp:not(.lit,.sel,.giv,.got){box-shadow:0 0 0 .22cqw #e6c480,0 .12cqw 0 .34cqw #c39a5555,.15cqw .7cqw .9cqw .2cqw #6e481a70}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Isle Barons"><meta name="theme-color" content="#cdebf2">
 </head><body>
@@ -1010,7 +1013,13 @@ function beachEdge(g,spot,half_,rad,beach,u,z,r){const inner=half_-rad,pts=[],si
  const edge=line(1.15);g.lineJoin='round';g.lineCap='round';
  g.fillStyle='#f8e0a2';g.fill(edge);
  g.save();g.clip(edge);g.strokeStyle='rgba(205,165,100,.35)';g.lineWidth=beach*.75;g.stroke(edge);g.strokeStyle='rgba(160,130,80,.35)';g.lineWidth=beach*.3;g.stroke(edge);
- for(let n=0;n<5200;n++){const q=pts[r()*N|0],d=r()*beach*1.4;circle(g,q[0]+q[2]*d+(r()-.5)*6,q[1]+q[3]*d+(r()-.5)*6,.25+r()*.7,r()<.5?'rgba(176,135,75,.5)':'rgba(255,250,222,.85)')}g.restore();
+ for(let n=0;n<5200;n++){const q=pts[r()*N|0],d=r()*beach*1.4;circle(g,q[0]+q[2]*d+(r()-.5)*6,q[1]+q[3]*d+(r()-.5)*6,.25+r()*.7,r()<.5?'rgba(176,135,75,.5)':'rgba(255,250,222,.85)')}
+ const full=2*(half_+beach),at=()=>(r()-.5)*full;
+ for(let n=0;n<full*full/700;n++){const X=spot.x+at(),Y=spot.y+at(),s_=3+r()*7;oval(g,X,Y,s_,s_*.6,r()*3,r()<.5?'rgba(190,148,82,.12)':'rgba(255,246,208,.3)')}
+ for(let n=0;n<full*full/9;n++){const t=r();circle(g,spot.x+at(),spot.y+at(),t>.985?1.5+r():.3+r()*.8,t<.5?'rgba(170,128,68,.52)':'rgba(255,250,222,.9)')}
+ for(let n=0;n<130;n++){const q=pts[r()*N|0],d=-beach*.15+r()*beach*.8,X=q[0]+q[2]*d+(r()-.5)*8,Y=q[1]+q[3]*d+(r()-.5)*8,t=r();
+  if(t<.75)boulder(g,X,Y,(1+r()*1.5)*z,r);else{circle(g,X+1,Y+1.2,2.2*z,'rgba(60,40,10,.25)');circle(g,X,Y,2.2*z,t<.88?'#fff3e0':'#f2a58c')}}
+ g.restore();
  g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=beach*.34;g.stroke(edge);g.strokeStyle='#fff';g.lineWidth=Math.max(1.6,beach*.13);g.stroke(edge);
  g.setLineDash([beach*1.3,beach*.5,beach*.5,beach*.8]);g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=Math.max(1,beach*.08);g.stroke(line(1.75));
  g.setLineDash([beach*.7,beach*1.6]);g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=Math.max(.8,beach*.055);g.stroke(line(2.55));g.setLineDash([])}
