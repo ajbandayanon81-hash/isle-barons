@@ -368,15 +368,15 @@ html.iphone .dicebtn .hint{font-size:clamp(23px,2.4cqw,35px)}
 #title button.act{font-size:min(19px,4.8vh);padding:min(12px,2.6vh) 24px;min-width:140px}
 #title button.act.main,#setup button.act.main{background:linear-gradient(#f0763a,#b8400f);color:#fff;text-shadow:0 2px 0 #0006}
 #title button.act:active,#setup button.act:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #fff9,0 1px 0 #6b3d17}
-#title .crew span{position:absolute;width:min(84px,17vh);height:min(84px,17vh);animation:bobbing 2.2s ease-in-out infinite alternate}
-#title .crew svg{position:relative;width:100%;height:100%}
-#title .crew .m0{left:8%;top:16%;animation:sail 7s ease-in-out infinite alternate}#title .crew .m1{left:15%;top:48%;animation:paddle 3.4s ease-in-out infinite alternate}
-#title .crew .m2{right:15%;top:48%;animation-delay:-1.3s}#title .crew .m3{right:8%;top:16%;animation-delay:-.6s}
+:is(#title,#menubg) .crew span{position:absolute;width:min(84px,17vh);height:min(84px,17vh);animation:bobbing 2.2s ease-in-out infinite alternate}
+:is(#title,#menubg) .crew svg{position:relative;width:100%;height:100%}
+:is(#title,#menubg) .crew .m0{left:8%;top:16%;animation:sail 7s ease-in-out infinite alternate}:is(#title,#menubg) .crew .m1{left:15%;top:48%;animation:paddle 3.4s ease-in-out infinite alternate}
+:is(#title,#menubg) .crew .m2{right:15%;top:48%;animation-delay:-1.3s}:is(#title,#menubg) .crew .m3{right:8%;top:16%;animation-delay:-.6s}
 /* rings on the water around each piece */
-#title .crew i{position:absolute;left:-4%;right:-4%;top:46%;bottom:0;border:2px solid #eafcff;border-radius:50%;opacity:0;animation:ripple 2.4s ease-out infinite}
-#title .crew i+i{animation-delay:1.2s}
+:is(#title,#menubg) .crew i{position:absolute;left:-4%;right:-4%;top:46%;bottom:0;border:2px solid #eafcff;border-radius:50%;opacity:0;animation:ripple 2.4s ease-out infinite}
+:is(#title,#menubg) .crew i+i{animation-delay:1.2s}
 /* the crab's driftwood raft */
-#title .crew b{position:absolute;left:2%;right:2%;bottom:8%;height:30%;border-radius:40%/50%;transform:rotate(-7deg);border:2px solid #6b3d17;
+:is(#title,#menubg) .crew b{position:absolute;left:2%;right:2%;bottom:8%;height:30%;border-radius:40%/50%;transform:rotate(-7deg);border:2px solid #6b3d17;
  background:radial-gradient(ellipse 12% 45% at 92% 50%,#e5b675 60%,#8a5524 62% 98%,#0000),repeating-linear-gradient(176deg,#a8652c 0 5px,#8a4f20 5px 7px);box-shadow:0 5px 6px #03283a66}
 #title .swim{position:absolute;left:-30px;width:22px;height:9px;fill:#06425f;opacity:.55;animation:fly 24s linear infinite}
 #title .swim.f0{top:9%}#title .swim.f1{top:12%;animation-delay:-1s;width:17px}#title .swim.f2{top:38%;animation-delay:-10s}#title .swim.f3{top:62%;animation-delay:-16s;width:18px}#title .swim.f4{top:65%;animation-delay:-17.3s;width:15px}
@@ -394,8 +394,14 @@ html.iphone .dicebtn .hint{font-size:clamp(23px,2.4cqw,35px)}
 @keyframes bobbing{to{transform:translateY(-7px) rotate(3deg)}}
 @keyframes fly{from{transform:translate(0,0)}to{transform:translate(calc(100vw + 80px),-30px)}}
 @media (orientation:portrait){#title .front{gap:18px}#title .row{max-width:92vw}#title h1{font-size:12vw}#title .sign p{font-size:3.6vw}
- #title .crew span{width:20vw;height:20vw}#title .crew .m0{left:10%;top:10%}#title .crew .m3{right:10%;top:10%}#title .crew .m1{left:14%;top:66%}#title .crew .m2{right:14%;top:66%}
+ :is(#title,#menubg) .crew span{width:20vw;height:20vw}:is(#title,#menubg) .crew .m0{left:10%;top:10%}:is(#title,#menubg) .crew .m3{right:10%;top:10%}:is(#title,#menubg) .crew .m1{left:14%;top:66%}:is(#title,#menubg) .crew .m2{right:14%;top:66%}
  #title .swim.f2{top:24%}#title .swim.f3{top:75%}#title .swim.f4{top:78%}}
+
+#menubg .crew{display:none}#menubg.setup .crew{display:block}
+#menubg .crew span{z-index:2}
+@media (orientation:landscape){#menubg .crew .m0{left:max(2px,calc(25vw - 130px - min(35px,4vw)));top:16%}#menubg .crew .m1{left:max(2px,calc(25vw - 130px - min(35px,4vw)));top:52%}#menubg .crew .m2{right:max(2px,calc(25vw - 130px - min(35px,4vw)));top:52%}#menubg .crew .m3{right:max(2px,calc(25vw - 130px - min(35px,4vw)));top:16%}
+ #menubg .crew span{width:min(70px,8vw);height:min(70px,8vw)}}
+@media (orientation:portrait){#menubg .crew .m1,#menubg .crew .m2{top:74%}}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Isle Barons"><meta name="theme-color" content="#cdebf2">
 </head><body>
@@ -791,14 +797,16 @@ function seaCam(t){camT=t;const e=document.querySelector('.seacam');if(e)e.style
 /* one pace for the board and the sea, so they always glide together */
 const GLIDE='cubic-bezier(.45,0,.25,1)';
 function pace(t){[$('board'),document.querySelector('.seacam')].forEach(e=>{if(e)e.style.transition='transform '+t})}
+let zoomed=false;
+function view(tilt,scale,x,y){return'perspective(900px) rotateX('+tilt+'deg) scale('+scale+') translate('+x+'px,'+y+'px)'}
 function camera(i){const b=$('board');clearTimeout(zoomT);
- if(i==null){if(b.style.transform)pace('1s '+GLIDE);b.style.transform='';seaCam('');return}
+ if(i==null){if(zoomed)pace('1s '+GLIDE);zoomed=false;b.style.transform=view(0,1/BIG,0,0);seaCam(view(0,1,0,0));return}
  if(zoomOff||still()||screen!=='game')return;const c=centre(i);
  /* soft zoom in, then an even slide that keeps up with the hops */
- pace(!b.style.transform?'.75s '+GLIDE:walking?'.3s linear':'.6s '+GLIDE);
+ if(!zoomed&&!b.style.transform){pace('0s');b.style.transform=view(0,1/BIG,0,0);seaCam(view(0,1,0,0));b.getBoundingClientRect()}
+ pace(!zoomed?'.75s '+GLIDE:walking?'.3s linear':'.6s '+GLIDE);
  const dx=(b.offsetWidth/2-c.x)*.85,dy=(b.offsetHeight/2-c.y)*.85;
- b.style.transform='perspective(900px) rotateX(16deg) scale('+2.3/BIG+') translate('+dx+'px,'+dy+'px)';
- seaCam('perspective(900px) rotateX(16deg) scale(2.3) translate('+dx/BIG+'px,'+dy/BIG+'px)')}
+ zoomed=true;b.style.transform=view(16,2.3/BIG,dx,dy);seaCam(view(16,2.3,dx/BIG,dy/BIG))}
 function face(n,head,pose){const el=$('tok'+n);if(!el)return;const q=st.pl[n],im=el.querySelector('img'),src=sprite(q.pc,PC[n],head,pose||0);if(im.getAttribute('src')!==src)im.src=src}
 function place(n){const el=$('tok'+n),q=st.pl[n],b=$('board');if(!el||!b.clientWidth)return;const i=spotAt[n],c=centre(i);
  const nudge=[[.27,-.27],[-.27,.27],[-.27,.27],[.27,.27]][i/10]||[0,0];const here=st.pl.filter(p=>!p.out&&spotAt[p.i]===i).map(p=>p.i),k=here.indexOf(n),off=here.length>1?(k-(here.length-1)/2)*cells[i].offsetWidth*.24:0;
@@ -1316,14 +1324,16 @@ function show(){['title','setup','game'].forEach(n=>$(n).hidden=n!==screen);menu
 /* ---------- the menu pages share the game's sea, beach and island ---------- */
 let menuW=0,menuH=0,menuT=null;
 function menu(){const bg=$('menubg'),on=screen!=='game';bg.hidden=!on;bg.className=screen;if(!on)return;
+ if(screen==='setup'&&!bg.querySelector('.crew'))bg.insertAdjacentHTML('beforeend',crew());
  const w=innerWidth,h=innerHeight;if(!w||!h||(Math.abs(w-menuW)<2&&h<=menuH))return;menuW=w;menuH=h;
  clearTimeout(menuT);menuT=setTimeout(()=>{const side=Math.max(w*1.5,h),c=canvas(2,2);
   /* a very wide beach below the screen, so only its shore shows along the bottom */
   paintSea(c,w,h,{x:w/2,y:h-h*.13+side/2,side},Math.min(2,devicePixelRatio||1,2600/(w*1.3)),true);toPicture(c,bg.querySelector('.menusea'),'image/jpeg')},30)}
 addEventListener('resize',()=>{if(screen!=='game')menu()});
+const crew=()=>'<div class="crew" aria-hidden="true">'+[0,1,2,3].map(k=>'<span class="m'+k+'"><i></i><i></i>'+(k===2?'<b></b>':'')+figure(k,'#e11d48')+'</span>').join('')+'</div>';
 function title(){const el=$('title');menu();
  el.innerHTML='<div class="front"><div class="sign"><h1>Isle Barons</h1><p>Buy islands. Build villages. Rule the sea.</p></div></div>'+
-  '<div class="crew" aria-hidden="true">'+[0,1,2,3].map(k=>'<span class="m'+k+'"><i></i><i></i>'+(k===2?'<b></b>':'')+figure(k,'#e11d48')+'</span>').join('')+'</div>'+
+  crew()+
   [0,1,2,3,4].map(i=>'<svg class="swim f'+i+'" viewBox="0 0 24 10" aria-hidden="true"><path d="M23 5Q17 0 8 3L1 0l2 5l-2 5l7-3q9 3 15-2z"/></svg>').join('')+
   [0,1,2].map(i=>'<svg class="bird b'+i+'" viewBox="0 0 34 20" aria-hidden="true"><path d="M1 8Q10 0 17 9Q24 0 33 8Q24 6 17 13Q10 6 1 8z" fill="#fff" stroke="#35515c" stroke-width=".8"/></svg>').join('');
  const r=document.createElement('div');r.className='row';el.querySelector('.front').append(r);
