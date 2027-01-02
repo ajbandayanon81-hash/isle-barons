@@ -348,10 +348,59 @@ html.iphone .dicebtn .hint{font-size:clamp(23px,2.4cqw,35px)}
 
 /* tiles bedded in the sand: a little heaped rim and a soft shadow (highlighted tiles keep their glow) */
 #board .sp:not(.lit,.sel,.giv,.got){box-shadow:0 0 0 .22cqw #e6c480,0 .12cqw 0 .34cqw #c39a5555,.15cqw .7cqw .9cqw .2cqw #6e481a70}
+
+/* ---------- title and setup pages, in the game's style ---------- */
+#menubg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#1496b8}
+#menubg .menusea{position:absolute;left:-15%;top:-15%;width:130%;height:130%;max-width:none}
+#menubg.setup::after{content:'';position:absolute;inset:0;background:#06304a55}
+#title,#setup{position:relative;z-index:1}
+#title{background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+#title .front{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:min(22px,4vh);margin-bottom:14vh}
+#title .sign{position:relative;padding:min(20px,3.5vh) min(26px,3vw) min(16px,3vh);border-radius:20px;border:4px solid #6b3d17;
+ background:repeating-linear-gradient(180deg,#0000 0 30px,#5a2f0e55 30px 32px),repeating-linear-gradient(93deg,#0000 0 17px,#ffffff14 17px 20px,#0000 20px 41px),linear-gradient(#d99a52,#a8652c);
+ box-shadow:inset 0 3px 0 #ffd79a99,inset 0 -6px 0 #6b3d1799,0 10px 18px #03283a80;animation:drop .8s cubic-bezier(.3,1.5,.5,1) both}
+#title .sign::before,#title .sign::after{content:'';position:absolute;top:9px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#8a5a14)}
+#title .sign::before{left:10px}#title .sign::after{right:10px}
+#title h1{margin:0;font-size:min(48px,5.2vw,13vh);line-height:1;white-space:nowrap;text-transform:uppercase;color:#fff3cf;-webkit-text-stroke:1px #6b3d17;text-shadow:0 2px 0 #f2c56a,0 4px 0 #8a4a14,0 5px 0 #5a2f0e,0 9px 10px #0006}
+#title .sign p{margin:8px 0 0;font-size:min(15px,2vw,3.8vh);color:#3f2108;background:#ffefc8;border-radius:20px;padding:3px 12px;box-shadow:inset 0 2px 0 #fff,0 2px 0 #6b3d17;text-align:center}
+#title .row{justify-content:center;gap:12px;max-width:min(400px,46vw);margin:0}
+#title button.act,#setup button.act{border:3px solid #7a461c;border-radius:16px;background:linear-gradient(#fff3d4,#eccb8c);color:#4a2508;box-shadow:inset 0 2px 0 #fff9,0 4px 0 #6b3d17,0 7px 10px #03283a66}
+#title button.act{font-size:min(19px,4.8vh);padding:min(12px,2.6vh) 24px;min-width:140px}
+#title button.act.main,#setup button.act.main{background:linear-gradient(#f0763a,#b8400f);color:#fff;text-shadow:0 2px 0 #0006}
+#title button.act:active,#setup button.act:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #fff9,0 1px 0 #6b3d17}
+#title .crew span{position:absolute;width:min(84px,17vh);height:min(84px,17vh);animation:bobbing 2.2s ease-in-out infinite alternate}
+#title .crew svg{position:relative;width:100%;height:100%}
+#title .crew .m0{left:8%;top:16%;animation:sail 7s ease-in-out infinite alternate}#title .crew .m1{left:15%;top:48%;animation:paddle 3.4s ease-in-out infinite alternate}
+#title .crew .m2{right:15%;top:48%;animation-delay:-1.3s}#title .crew .m3{right:8%;top:16%;animation-delay:-.6s}
+/* rings on the water around each piece */
+#title .crew i{position:absolute;left:-4%;right:-4%;top:46%;bottom:0;border:2px solid #eafcff;border-radius:50%;opacity:0;animation:ripple 2.4s ease-out infinite}
+#title .crew i+i{animation-delay:1.2s}
+/* the crab's driftwood raft */
+#title .crew b{position:absolute;left:2%;right:2%;bottom:8%;height:30%;border-radius:40%/50%;transform:rotate(-7deg);border:2px solid #6b3d17;
+ background:radial-gradient(ellipse 12% 45% at 92% 50%,#e5b675 60%,#8a5524 62% 98%,#0000),repeating-linear-gradient(176deg,#a8652c 0 5px,#8a4f20 5px 7px);box-shadow:0 5px 6px #03283a66}
+#title .swim{position:absolute;left:-30px;width:22px;height:9px;fill:#06425f;opacity:.55;animation:fly 24s linear infinite}
+#title .swim.f0{top:9%}#title .swim.f1{top:12%;animation-delay:-1s;width:17px}#title .swim.f2{top:38%;animation-delay:-10s}#title .swim.f3{top:62%;animation-delay:-16s;width:18px}#title .swim.f4{top:65%;animation-delay:-17.3s;width:15px}
+#menubg::before{content:'';position:absolute;inset:0 0 34% -240px;z-index:1;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cpath d='M10 30q12-12 24 0t24 0M130 90q12-12 24 0t24 0t24 0' fill='none' stroke='%23eafcff' stroke-width='3' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E");animation:breeze 7s linear infinite}
+@keyframes ripple{0%{transform:scale(.6);opacity:.85}100%{transform:scale(1.35);opacity:0}}
+@keyframes sail{from{transform:translate(-14px,0) rotate(-3deg)}to{transform:translate(26px,6px) rotate(4deg)}}
+@keyframes paddle{from{transform:translate(0,6px) rotate(-6deg)}to{transform:translate(16px,-6px) rotate(6deg)}}
+#title .bird{position:absolute;left:-40px;width:30px;height:18px;animation:fly 17s linear infinite}
+#title .bird.b0{top:12%}#title .bird.b1{top:19%;animation-delay:-1.2s;width:24px}#title .bird.b2{top:46%;animation-delay:-9s;width:22px}
+#setup .panel{background:linear-gradient(160deg,#fff8e4,#f8e6bd);border:4px solid #a8652c;border-radius:20px;color:#3f2108;box-shadow:inset 0 3px 0 #fff,0 12px 24px #03283a88}
+#setup h2{color:#fff3cf;background:linear-gradient(#c98a46,#9a5a26);border-radius:12px;padding:6px 14px;text-align:center;text-shadow:0 2px 0 #5a2f0e;box-shadow:inset 0 2px 0 #ffd79a88}
+#setup input,#setup select{background:#fffdf4;color:#3f2108;border:2px solid #c9a25e;border-radius:10px}
+#setup .muted{color:#7a5228}
+@keyframes drop{from{transform:translateY(-130%);opacity:0}}
+@keyframes bobbing{to{transform:translateY(-7px) rotate(3deg)}}
+@keyframes fly{from{transform:translate(0,0)}to{transform:translate(calc(100vw + 80px),-30px)}}
+@media (orientation:portrait){#title .front{gap:18px}#title .row{max-width:92vw}#title h1{font-size:12vw}#title .sign p{font-size:3.6vw}
+ #title .crew span{width:20vw;height:20vw}#title .crew .m0{left:10%;top:10%}#title .crew .m3{right:10%;top:10%}#title .crew .m1{left:14%;top:66%}#title .crew .m2{right:14%;top:66%}
+ #title .swim.f2{top:24%}#title .swim.f3{top:75%}#title .swim.f4{top:78%}}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Isle Barons"><meta name="theme-color" content="#cdebf2">
 </head><body>
 <div id="rotate"><div class="ph"></div><h1>Turn your phone sideways</h1><div>Isle Barons plays in landscape. If nothing changes, switch off your rotation lock.</div></div>
+<div id="menubg" aria-hidden="true"><img class="menusea" alt=""></div>
 <div class="screen" id="title"></div>
 <div class="screen" id="setup" hidden></div>
 <div class="screen" id="game" hidden>
@@ -936,7 +985,7 @@ function topBoat(color){const c=canvas(160),g=c.getContext('2d');g.translate(80,
  hull(10,12,1,'rgba(2,35,50,.4)');hull(0,0,1,'#7a431b');hull(0,0,.84,'#e2b274');hull(0,2,.6,'#b97c3e');g.fillStyle='#8a5327';[-20,2,26].forEach(y=>g.fillRect(-18,y,36,6));
  g.fillStyle=color;g.beginPath();g.moveTo(0,-34);g.quadraticCurveTo(48,0,6,36);g.quadraticCurveTo(22,0,0,-34);g.fill();g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.moveTo(2,-24);g.quadraticCurveTo(30,-2,10,22);g.quadraticCurveTo(20,-2,2,-24);g.fill();circle(g,0,0,6,'#4a2c10');return c}
 /* tablets and phones may wipe a canvas to save memory; a picture made from it is reloaded by itself */
-function toPicture(c,img,type){c.toBlob(b=>{if(!b)return;const old=img.src,url=URL.createObjectURL(b);img.onload=()=>{if(c.isConnected)c.replaceWith(img);c.width=c.height=1;if(old.startsWith('blob:'))URL.revokeObjectURL(old)};img.src=url},type,.92)}
+function toPicture(c,img,type){c.toBlob(b=>{if(!b)return;const old=img.src,url=URL.createObjectURL(b);img.onload=()=>{if(c.parentNode)c.replaceWith(img);c.width=c.height=1;if(old.startsWith('blob:'))URL.revokeObjectURL(old)};img.src=url},type,.92)}
 function keep(c,type){const im=new Image();im.alt='';im.className=c.className;im.style.cssText=c.style.cssText;toPicture(c,im,type)}
 let isleEl=null;
 function isle(){if(isleEl)return isleEl;const d=document.createElement('div');d.id='isle';d.setAttribute('aria-hidden','true');
@@ -960,16 +1009,16 @@ const MARGIN=.15;
 /* where the board sits inside the game screen, ignoring any zoom */
 function boardSpot(){const e=$('bbox')||$('board');return{x:e.offsetLeft+e.offsetWidth/2,y:e.offsetTop+e.offsetHeight/2,side:e.offsetWidth}}
 /* w,h: the screen; the picture reaches MARGIN further on every side so zooming never shows an edge */
-function paintSea(c,w,h,spot){const mx=w*MARGIN,my=h*MARGIN,fw=w+2*mx,fh=h+2*my,k=Math.min(3.2,(devicePixelRatio||1)*1.6,3600/fw);c.width=fw*k;c.height=fh*k;
+function paintSea(c,w,h,spot,res,bare){const mx=w*MARGIN,my=h*MARGIN,fw=w+2*mx,fh=h+2*my,k=res||Math.min(3.2,(devicePixelRatio||1)*1.6,3600/fw);c.width=fw*k;c.height=fh*k;
  const g=c.getContext('2d'),q=fw/Math.min(1300,fw*k),W=Math.ceil(fw/q),H=Math.ceil(fh/q),low=canvas(W,H),lg=low.getContext('2d'),img=lg.createImageData(W,H),d=img.data,u=900/Math.max(w,h),LAND=new Float32Array(W*H);
  const half_=spot.side/2,rad=spot.side*.06,beach=Math.max(9,spot.side*.045);
  /* distance (screen px) outside the board's rounded square, with a natural wobble */
  const off=(X,Y)=>{const qx=Math.abs(X-spot.x)-half_+rad,qy=Math.abs(Y-spot.y)-half_+rad;return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-rad};
  for(let j=0,p=0;j<H;j++)for(let i=0;i<W;i++,p+=4){const X=i*q-mx,Y=j*q-my,x=X*u,y=Y*u;
   const sd=off(X,Y),away=Math.max(0,sd)*u,corner=Math.min(Math.hypot(X,Y),Math.hypot(w-X,Y),Math.hypot(X,h-Y),Math.hypot(w-X,h-Y))*u;
-  const bank=NZ.f(x/120+5,y/120,4),land=(1-corner/105)*.4+(bank-.55)*.5;
+  const bank=NZ.f(x/120+5,y/120,4),land=bare?-1:(1-corner/105)*.4+(bank-.55)*.5;
   LAND[j*W+i]=land;
-  let dep=.085+smooth(0,190,away)*.12+(NZ.f(x/170,y/170+8,3)-.5)*.2;dep=Math.min(dep,Math.max(0,(corner-85)/900));
+  let dep=.085+smooth(0,190,away)*.12+(NZ.f(x/170,y/170+8,3)-.5)*.2;if(!bare)dep=Math.min(dep,Math.max(0,(corner-85)/900));
   const sh_=sd/beach+(NZ.f(x/38,y/38,3)-.5)*1.5;
   if(sh_<4.5)dep=Math.min(dep,lerp(.004,.11,smooth(1,4.5,sh_)));
   let col=ramp(SEA,Math.max(.004,dep));
@@ -993,7 +1042,7 @@ function paintSea(c,w,h,spot){const mx=w*MARGIN,my=h*MARGIN,fw=w+2*mx,fh=h+2*my,
    else if(t===1){circle(g,X+1,Y+1.2,2.4*z,'rgba(60,40,10,.3)');circle(g,X,Y,2.4*z,'#fff3e0');circle(g,X-.6,Y-.6,1*z,'#f3c9b0')}
    else boulder(g,X,Y,(1.6+r()*2.2)*z,r)}}
  for(let n=0,put=0;n<3000&&put<14;n++){const X=r()*w,Y=r()*h,sd=off(X,Y);if(sd>beach*1.8&&sd<beach*9){put++;const a=r()*6.3,col=['#0d5f78','#ffb347','#fff0c0'][put%3];for(let i=0;i<4;i++){const fx=X+i*7*Math.cos(a)*z+(r()-.5)*10,fy=Y+i*7*Math.sin(a)*z+(r()-.5)*10;oval(g,fx,fy,3.2*z,1.3*z,a,col);poly_(g,[[fx-Math.cos(a)*2*z,fy-Math.sin(a)*2*z],[fx-Math.cos(a-.4)*5.5*z,fy-Math.sin(a-.4)*5.5*z],[fx-Math.cos(a+.4)*5.5*z,fy-Math.sin(a+.4)*5.5*z]],col)}}}
- [[0,0,1,1],[w,0,-1,1],[0,h,1,-1],[w,h,-1,-1]].forEach(([X,Y,a,b],n)=>{
+ if(!bare)[[0,0,1,1],[w,0,-1,1],[0,h,1,-1],[w,h,-1,-1]].forEach(([X,Y,a,b],n)=>{
   for(let t=0;t<16;t++)stamp(g,st_.trees[(t+n)%5],X+a*(r()*70-24)*z,Y+b*(r()*70-24)*z,(20+r()*18)*z);
   for(let t=0;t<7;t++)boulder(g,X+a*(52+r()*40)*z,Y+b*(8+r()*78)*z,(3+r()*6)*z,r);
   [[18,20,92],[64,8,60],[8,66,66]].forEach(([px,py,s],m)=>stamp(g,st_.palms[(n+m)%3],X+a*px*z,Y+b*py*z,s*z))});
@@ -1016,7 +1065,7 @@ function beachEdge(g,spot,half_,rad,beach,u,z,r){const inner=half_-rad,pts=[],si
  for(let n=0;n<5200;n++){const q=pts[r()*N|0],d=r()*beach*1.4;circle(g,q[0]+q[2]*d+(r()-.5)*6,q[1]+q[3]*d+(r()-.5)*6,.25+r()*.7,r()<.5?'rgba(176,135,75,.5)':'rgba(255,250,222,.85)')}
  const full=2*(half_+beach),at=()=>(r()-.5)*full;
  for(let n=0;n<full*full/700;n++){const X=spot.x+at(),Y=spot.y+at(),s_=3+r()*7;oval(g,X,Y,s_,s_*.6,r()*3,r()<.5?'rgba(190,148,82,.12)':'rgba(255,246,208,.3)')}
- for(let n=0;n<full*full/9;n++){const t=r();circle(g,spot.x+at(),spot.y+at(),t>.985?1.5+r():.3+r()*.8,t<.5?'rgba(170,128,68,.52)':'rgba(255,250,222,.9)')}
+ for(let n=0;n<full*full/9;n++){const t=r(),X=spot.x+at(),Y=spot.y+at();if(X<-innerWidth*.2||X>innerWidth*1.2||Y>innerHeight*1.2)continue;circle(g,X,Y,t>.985?1.5+r():.3+r()*.8,t<.5?'rgba(170,128,68,.52)':'rgba(255,250,222,.9)')}
  for(let n=0;n<130;n++){const q=pts[r()*N|0],d=-beach*.15+r()*beach*.8,X=q[0]+q[2]*d+(r()-.5)*8,Y=q[1]+q[3]*d+(r()-.5)*8,t=r();
   if(t<.75)boulder(g,X,Y,(1+r()*1.5)*z,r);else{circle(g,X+1,Y+1.2,2.2*z,'rgba(60,40,10,.25)');circle(g,X,Y,2.2*z,t<.88?'#fff3e0':'#f2a58c')}}
  g.restore();
@@ -1263,9 +1312,21 @@ function pop(){const layer=$('layer'),on=screen==='game',m=on?st?.modal:null;
   button(g,'{home} Title screen',()=>{screen='title';sheet=null;title();show()})}else if(sheet==='chat'){c.innerHTML='<h2>Quick messages</h2>';const g=document.createElement('div');g.className='quick';c.append(g);QUICK.forEach((t,n)=>button(g,t,()=>say(n)))}else if(sheet==='news')c.innerHTML='<h2>Village news</h2>'+st.log.map(l=>'<p>'+esc(l)+'</p>').join('');else c.innerHTML='<h2>How to play</h2><p>'+HELP+'</p>';button(row(),'Close',()=>{sheet=null;pop();ai()},true);c.scrollTop=top}
  else{const s=SP[peek];c.innerHTML=s.price?deed(peek):'<div class="tcard"><div class="top" style="background:#334e68">'+s.n+'</div><p style="padding:0 12px">'+INFO[s.t]+'</p></div>';button(row(),'Close',()=>{peek=null;pop()},true)}}
 
-function show(){['title','setup','game'].forEach(n=>$(n).hidden=n!==screen);if(screen!=='game')$('news')?.classList.remove('show');pop()}
-function title(){const el=$('title');el.innerHTML=art(4,'')+'<h1>Isle Barons</h1><div>Buy islands. Build villages. Rule the sea.</div>';
- const r=document.createElement('div');r.className='row';el.append(r);
+function show(){['title','setup','game'].forEach(n=>$(n).hidden=n!==screen);menu();if(screen!=='game')$('news')?.classList.remove('show');pop()}
+/* ---------- the menu pages share the game's sea, beach and island ---------- */
+let menuW=0,menuH=0,menuT=null;
+function menu(){const bg=$('menubg'),on=screen!=='game';bg.hidden=!on;bg.className=screen;if(!on)return;
+ const w=innerWidth,h=innerHeight;if(!w||!h||(Math.abs(w-menuW)<2&&h<=menuH))return;menuW=w;menuH=h;
+ clearTimeout(menuT);menuT=setTimeout(()=>{const side=Math.max(w*1.5,h),c=canvas(2,2);
+  /* a very wide beach below the screen, so only its shore shows along the bottom */
+  paintSea(c,w,h,{x:w/2,y:h-h*.13+side/2,side},Math.min(2,devicePixelRatio||1,2600/(w*1.3)),true);toPicture(c,bg.querySelector('.menusea'),'image/jpeg')},30)}
+addEventListener('resize',()=>{if(screen!=='game')menu()});
+function title(){const el=$('title');menu();
+ el.innerHTML='<div class="front"><div class="sign"><h1>Isle Barons</h1><p>Buy islands. Build villages. Rule the sea.</p></div></div>'+
+  '<div class="crew" aria-hidden="true">'+[0,1,2,3].map(k=>'<span class="m'+k+'"><i></i><i></i>'+(k===2?'<b></b>':'')+figure(k,'#e11d48')+'</span>').join('')+'</div>'+
+  [0,1,2,3,4].map(i=>'<svg class="swim f'+i+'" viewBox="0 0 24 10" aria-hidden="true"><path d="M23 5Q17 0 8 3L1 0l2 5l-2 5l7-3q9 3 15-2z"/></svg>').join('')+
+  [0,1,2].map(i=>'<svg class="bird b'+i+'" viewBox="0 0 34 20" aria-hidden="true"><path d="M1 8Q10 0 17 9Q24 0 33 8Q24 6 17 13Q10 6 1 8z" fill="#fff" stroke="#35515c" stroke-width=".8"/></svg>').join('');
+ const r=document.createElement('div');r.className='row';el.querySelector('.front').append(r);
  if(net){button(r,'Back to game',()=>{screen='game';show();draw();ai()},true);button(r,'Leave room',leave);return}
  if(store('ib-room'))button(r,'Rejoin room',resume,true);
  if(st&&!st.over)button(r,'Continue',()=>{screen='game';show();done()},true);
